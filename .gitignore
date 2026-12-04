@@ -36,3 +36,5 @@ results/attr/v2/replay/
 results/attr/determinism/
 results/attr/v3/replay/
 results/attr/v3/replay_llm/
+results/attr/v3/replay_theta/
+results/attr/v3/replay_llm6/

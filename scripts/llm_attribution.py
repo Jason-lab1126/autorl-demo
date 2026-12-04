@@ -60,6 +60,9 @@ class LLMAttributor:
 # to_replay_cfg() turns it into the keyword arguments of an attribute.py "replay_cfg" job.
 
 PROPOSER_MODEL = "claude-sonnet-5-5"
+import threading  # noqa: E402
+
+_RAW_LOG_LOCK = threading.Lock()  # proposals may run in parallel threads
 
 # knob -> (kind, nominal, lower, upper or choices, description)
 KNOBS = {
@@ -126,6 +129,64 @@ PROPOSER_SCHEMA = {
 }
 
 
+PROPOSER_SYSTEM_COUNTERFACTUAL = """You help diagnose sim-to-real gaps for a simulated Franka robot that lifts a cube to a goal.
+A recorded episode from the REAL system is replayed open loop (same commanded actions) in a simulator; the residual
+measures how far the replayed joint positions and torques are from the recording (normalised; the sensor-noise floor
+is given). No existing candidate explains this episode well.
+
+Your goal is counterfactual: find configuration changes under which the simulator REPRODUCES this recorded episode.
+You are not trying to make the simulator more accurate or more stable. The real system's numerical behaviour may be
+coarser than the simulator's (for example fewer effective solver iterations, larger time steps, different actuator
+dynamics) or finer; physical parameters may be larger or smaller than modelled.
+
+For EVERY knob, reason about both directions: what residual pattern would you expect if the real system behaved as if
+the knob were increased, and what if it were decreased? Report that per knob in knob_analysis. Then propose candidates
+that could reproduce the recording, and for each say which features of the residual summary (joints, phases,
+magnitudes, task outcome) it explains.
+
+Every candidate must be directly executable: set ALL knobs, using the nominal value for knobs you do not change.
+Knobs (nominal value, allowed range):
+{knobs}
+Prefer changing one or two knobs per candidate. Do not repeat the existing candidates listed in the summary.
+Mark each candidate as "do_nu" (a numerics / solver / actuator-model change) or "do_theta" (a physical parameter
+change). Give 3 to 5 candidates that are meaningfully different from each other."""
+
+PROPOSER_SCHEMA_COUNTERFACTUAL = {
+    "type": "object",
+    "properties": {
+        "knob_analysis": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {"knob": {"type": "string", "enum": list(KNOBS)},
+                               "if_increased": {"type": "string"}, "if_decreased": {"type": "string"}},
+                "required": ["knob", "if_increased", "if_decreased"],
+                "additionalProperties": False,
+            },
+        },
+        "analysis": {"type": "string"},
+        "candidates": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {**PROPOSER_SCHEMA["properties"]["candidates"]["items"]["properties"], "explains": {"type": "string"}},
+                "required": ["kind", "rationale", "explains", *KNOBS],
+                "additionalProperties": False,
+            },
+        },
+    },
+    "required": ["knob_analysis", "analysis", "candidates"],
+    "additionalProperties": False,
+}
+
+# prompt style -> (system prompt, output schema). "naive" is the first prompt; "counterfactual" states that the goal is
+# to reproduce the recording (not to make the simulator more accurate) and asks for both directions of every knob.
+PROMPT_STYLES = {
+    "naive": (PROPOSER_SYSTEM, PROPOSER_SCHEMA),
+    "counterfactual": (PROPOSER_SYSTEM_COUNTERFACTUAL, PROPOSER_SCHEMA_COUNTERFACTUAL),
+}
+
+
 def _knob_text() -> str:
     lines = []
     for name, (kind, nominal, lo, hi, desc) in KNOBS.items():
@@ -145,7 +206,7 @@ def validate_candidate(c: dict) -> dict | None:
             elif kind == "int":
                 v = int(min(max(int(round(float(v))), lo), hi))
             else:
-                v = float(min(max(float(v), lo), hi))
+                v = float(f"{min(max(float(v), lo), hi):.2g}")  # 2 significant digits: near-identical proposals share a replay
         except (TypeError, ValueError):
             return None
         out[name] = v
@@ -187,47 +248,117 @@ def to_replay_cfg(c: dict) -> dict:
     return cfg
 
 
-def propose(summary: dict, n_samples: int, raw_log_path: str, tag: str) -> list[dict]:
-    """Samples the proposer n_samples times; appends every raw reply to raw_log_path (JSON lines).
-    Returns the validated candidates of all samples (with their sample index)."""
+CONTEXTS = ("both", "residual", "config")
+
+
+def restrict_context(summary: dict, context: str) -> dict:
+    """Context ablation: 'residual' drops the simulator configuration, 'config' keeps only the configuration and
+    the list of existing candidates (no outcome, residuals or deviations), 'both' keeps everything."""
+    if context == "both":
+        return summary
+    if context == "residual":
+        return {k: v for k, v in summary.items() if k != "simulator_configuration"}
+    if context == "config":
+        return {"simulator_configuration": summary["simulator_configuration"],
+                "existing_candidates": {c: {"change": d["change"]} for c, d in summary["existing_candidates"].items()}}
+    raise ValueError(context)
+
+
+def _call_api(system: str, user: str, schema: dict) -> tuple[dict, dict | None]:
+    """Messages API (needs the anthropic SDK and ANTHROPIC_API_KEY)."""
     import anthropic
 
-    client = anthropic.Anthropic()  # credentials from ANTHROPIC_API_KEY
-    system = PROPOSER_SYSTEM.format(knobs=_knob_text())
-    user = "Episode summary (JSON):\n" + json.dumps(summary, indent=1)
+    client = anthropic.Anthropic()
+    record = {}
+    try:
+        response = client.beta.messages.create(
+            model=PROPOSER_MODEL,
+            max_tokens=16000,
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
+            system=system,
+            messages=[{"role": "user", "content": user}],
+            output_config={"format": {"type": "json_schema", "schema": schema}},
+        )
+    except anthropic.RateLimitError as e:
+        record["error"] = f"rate limited: {e.message}"
+        return record, None
+    except anthropic.APIStatusError as e:
+        record["error"] = f"API error {e.status_code}: {e.message}"
+        return record, None
+    except anthropic.APIConnectionError as e:
+        record["error"] = f"connection error: {e}"
+        return record, None
+    text = next((b.text for b in response.content if b.type == "text"), "")
+    record.update({"served_by": response.model, "stop_reason": response.stop_reason, "raw": text,
+                   "usage": {"input_tokens": response.usage.input_tokens, "output_tokens": response.usage.output_tokens}})
+    if response.stop_reason != "end_turn" or not text:
+        return record, None
+    try:
+        return record, json.loads(text)
+    except json.JSONDecodeError as e:
+        record["parse_error"] = str(e)
+        return record, None
+
+
+def _call_claude_cli(system: str, user: str, schema: dict, timeout_s: int = 900) -> tuple[dict, dict | None]:
+    """Claude Code non-interactive mode with the logged-in account: `claude -p --output-format json` with the
+    schema as --json-schema. It runs in an empty temporary directory with no tools, no MCP servers and no
+    saved session, so it sees only the prompt (not the repository or the hidden labels)."""
+    import subprocess
+    import tempfile
+
+    cmd = ["claude", "-p", "--output-format", "json", "--json-schema", json.dumps(schema),
+           "--model", PROPOSER_MODEL, "--tools", "", "--strict-mcp-config", "--no-session-persistence",
+           "--system-prompt", system]
+    record = {}
+    with tempfile.TemporaryDirectory(prefix="proposer_") as cwd:
+        try:
+            proc = subprocess.run(cmd, input=user, capture_output=True, text=True, cwd=cwd, timeout=timeout_s)
+        except subprocess.TimeoutExpired:
+            record["error"] = f"timeout after {timeout_s}s"
+            return record, None
+    record["returncode"] = proc.returncode
+    if proc.stderr.strip():
+        record["stderr"] = proc.stderr[-2000:]
+    try:
+        out = json.loads(proc.stdout)
+    except json.JSONDecodeError as e:
+        record.update({"parse_error": str(e), "raw": proc.stdout[-4000:]})
+        return record, None
+    record.update({"raw": out.get("result"), "subtype": out.get("subtype"), "is_error": out.get("is_error"),
+                   "served_by": list((out.get("modelUsage") or {}).keys()), "usage": out.get("usage"),
+                   "total_cost_usd": out.get("total_cost_usd"), "duration_ms": out.get("duration_ms")})
+    reply = out.get("structured_output")
+    if out.get("is_error") or not isinstance(reply, dict):
+        return record, None
+    return record, reply
+
+
+BACKENDS = {"api": _call_api, "claude_cli": _call_claude_cli}
+
+
+def propose(summary: dict, n_samples: int, raw_log_path: str, tag: str, backend: str = "api",
+            context: str = "both", prompt_style: str = "naive") -> list[dict]:
+    """Samples the proposer n_samples times through ``backend`` ("api": Messages API with ANTHROPIC_API_KEY;
+    "claude_cli": Claude Code non-interactive mode, logged-in account) on the ``context`` ablation of the
+    summary, with the ``prompt_style`` system prompt and schema. Every raw reply is appended to raw_log_path (JSON
+    lines). Returns the validated candidates of all samples, each tagged with its sample index."""
+    system_template, schema = PROMPT_STYLES[prompt_style]
+    system = system_template.format(knobs=_knob_text())
+    user = "Episode summary (JSON):\n" + json.dumps(restrict_context(summary, context), indent=1)
     candidates = []
     for i in range(n_samples):
-        record = {"tag": tag, "sample": i, "model": PROPOSER_MODEL}
-        try:
-            response = client.beta.messages.create(
-                model=PROPOSER_MODEL,
-                max_tokens=16000,
-                betas=["server-side-fallback-2026-07-01"],
-                fallbacks="default",
-                system=system,
-                messages=[{"role": "user", "content": user}],
-                output_config={"format": {"type": "json_schema", "schema": PROPOSER_SCHEMA}},
-            )
-        except anthropic.RateLimitError as e:
-            record["error"] = f"rate limited: {e.message}"
-        except anthropic.APIStatusError as e:
-            record["error"] = f"API error {e.status_code}: {e.message}"
-        except anthropic.APIConnectionError as e:
-            record["error"] = f"connection error: {e}"
-        else:
-            text = next((b.text for b in response.content if b.type == "text"), "")
-            record.update({"served_by": response.model, "stop_reason": response.stop_reason, "raw": text,
-                           "usage": {"input_tokens": response.usage.input_tokens, "output_tokens": response.usage.output_tokens}})
-            if response.stop_reason == "end_turn" and text:
-                try:
-                    reply = json.loads(text)
-                except json.JSONDecodeError as e:
-                    record["parse_error"] = str(e)
-                else:
-                    for c in reply.get("candidates", [])[:5]:
-                        v = validate_candidate(c)
-                        if v is not None:
-                            candidates.append({**v, "sample": i})
-        with open(raw_log_path, "a") as f:
+        record, reply = BACKENDS[backend](system, user, schema)
+        record = {"tag": tag, "sample": i, "model": PROPOSER_MODEL, "backend": backend, "context": context,
+                  "prompt_style": prompt_style, **record}
+        n_valid = 0
+        for c in (reply or {}).get("candidates", [])[:5]:
+            v = validate_candidate(c)
+            if v is not None:
+                candidates.append({**v, "sample": i, "explains": c.get("explains", "")})
+                n_valid += 1
+        record["valid_candidates"] = n_valid
+        with _RAW_LOG_LOCK, open(raw_log_path, "a") as f:
             f.write(json.dumps(record) + "\n")
     return candidates
