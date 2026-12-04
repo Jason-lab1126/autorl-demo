@@ -1,0 +1,83 @@
+# Sim-to-real failure attribution: progress (branch `attribution`)
+
+Last updated 2026-12-03. Task: Franka lift-cube in Isaac Lab 2.0.2 (PhysX, implicit actuators), PPO policy
+`logs/rsl_rl/franka_lift/2026-10-13_15-19-32_ppo_baseline/model_1499.pt`. "Real" logs are closed-loop rollouts with a
+hidden fault; attribution replays each log's actions open loop under candidate simulator changes and scores the
+joint-position / torque residuals. Reports are in `results/attr/attribution*.md`.
+
+## Versions
+
+- **v1** (`attribution.md`): 4 logs, cause on the candidate grid. Old posterior (T = median residual, class sums) 2/4;
+  lowest-residual candidate 4/4.
+- **v2** (`attribution_v2.md`): causes off the grid, 216 per-episode logs (129 kept). Gaussian likelihood with the replay
+  noise floor, class-mean likelihood: class-balanced accuracy 97 / 95 / 88 / 85% at sensor noise x0/1/2/5 (old rule 45%).
+  Replays made bit-exact by running every rollout in its own process.
+- **v3** (`attribution_v3.md`): baselines with bootstrap CIs at x1: ours 95 [89, 99], fitted threshold 94, replay MLP 90,
+  SysID-only 44. Class-conditional H_other threshold detects 63% of out-of-hypothesis logs (all action-delay) at no cost.
+- **v4** (`attribution_v4.md`): replay-free baselines 54-55% vs 94-95% with replay. Ours under-confident (ECE 18-25%).
+  Per-axis parameter fit: mass x2.5/x4 within 10-12%, friction x0.4 within 3%, compound 2.54 / 0.38. New policy 95 -> 93%.
+  New numerics faults never reach H_nu. Datasheet torque noise, fingers dropped: q + tau_solver 98% at x1.
+- **v5** (`attribution_v5.md`): likelihood summed over time with one n_eff per episode, temperature fitted on
+  in-hypothesis training logs: 94-95% at every noise level, ECE 9-12%. Factory peg insertion: NVIDIA's pretrained
+  checkpoint runs on Isaac Lab 2.0.2 at 98.8% nominal success. Oracle config insertion: solver logs 24/24.
+- **v6** (`attribution_v6.md`): off-axis 2-D refinement of theta is worse than v4's per-axis fit (Holm p 0.004).
+  LLM proposer pilot via Claude Code CLI ($15.02): naive prompt 0/54 samples lower solver iterations (2/24 solver logs
+  correct); a counterfactual prompt reached 18/24 but leaked the direction in its wording (~100% of samples on every log).
+  First report with paired bootstrap + Holm.
+- **v7** (`attribution_v7.md`, in progress): neutral prompt (no directional examples), Messages Batches API,
+  claude-sonnet-5-5, 156 requests, $2.96 incl. one test call. Mis-proposal rate on the 34 non-solver logs 0/102 samples,
+  but also 0/54 on the solver logs: single-shot proposals always raise solver iterations. Random-search control with the
+  same replay budget (15 replays per log). Results below once the replays have run.
+
+<!-- v7-results-start -->
+_v7 replays pending (waiting for GPU memory); this block is filled in automatically when `attr_v7` finishes._
+<!-- v7-results-end -->
+
+## Established findings
+
+- **Replay is necessary.** Log-only rule tree / MLP reach 54-55%; every replay-based method reaches 90-95% (v4).
+- **What the posterior adds.** Not accuracy (a fitted threshold rule on the same residuals is as accurate), but calibrated
+  class probabilities after the v5 fix (ECE 9-12%), parameter estimates with intervals, a principled H_pi gate and an
+  H_other test (v3-v5).
+- **Force signal.** Isaac Lab's `applied_torque` is a PD estimate under implicit actuators. PhysX
+  `get_dof_projected_joint_forces` (`tau_solver`) is the best signal under datasheet-level torque noise (98% at x1), but
+  its finger channels are ill-posed (the grip force lands on one finger at random) and are excluded (v3-v4).
+- **GPU replays must run one rollout per process.** GPU PhysX diverges at first contact after a different history; enhanced
+  determinism and a pre-roll do not fix it (v2). Each process needs ~1.5 GB of GPU memory.
+- **Friction is not identifiable without slip.** While the cube does not slip, residuals are flat in friction; x0.25 has
+  only 55% interval coverage (v5).
+- **Theta estimates: use v4's per-axis fit.** v5's posterior median and v6's off-axis quadratic are not better (v6, paired).
+- **Single-shot LLM proposals follow the prior, not the evidence.** Without a directional hint, the proposer always asks for
+  a more accurate simulator (more solver iterations); with a hint it applies the hint to every log (v6, v7).
+
+## Running now
+
+- tmux `attr_v7` (`scripts/attr_v7_pipeline.sh`, log `logs/attr_v7.log`): the batch is done; it waits until a GPU has
+  >= 10 GB free (both are held by another user's jobs; never stop those), then replays the LLM and random-search
+  candidates (~1000 single-rollout jobs, ~30-40 min on one GPU) and writes `results/attr/attribution_v7.md` and
+  `results/attr/v7_random_proposals.json`.
+- tmux `attr_v7_post` (`scripts/progress_update_v7.py`): waits for `attr_v7` to finish, fills the v7 block above from
+  `attribution_v7.md`, then commits and pushes the v7 results to `origin attribution` (after checking for API keys).
+
+## TODO
+
+- [ ] Read the v7 results (LLM vs random search, paired + Holm).
+- [ ] Iterative LLM proposer: propose -> replay -> feed residuals back -> propose again.
+- [ ] Extend the knob set to ~20 (contact offsets, restitution, damping, armature, joint friction, delays, ...).
+- [ ] Port the attribution pipeline to Factory peg insertion (pretrained checkpoint already runs).
+- [ ] Repair experiments: apply the attributed fix and measure the policy's recovery.
+- [ ] Cross-simulator or real-robot validation (e.g. MuJoCo as "real", or hardware logs).
+- [ ] Contact the Sim2Real_Agent authors (Zhu, Malik, Lin): their repository is 404.
+
+## How to resume
+
+- `source env.sh` (Isaac Lab env `WL`, `DEMO_GPU` selects the GPU). Check GPU memory with `nvidia-smi` first; other users
+  share both GPUs.
+- tmux: `tmux ls`; `tmux attach -t attr_v7` (pipeline), `attr_v7_post` (auto update). Logs in `logs/attr_v7*.log`.
+- LLM calls run in the separate venv `.venv-llm` (anthropic SDK 2.x, not installed in `WL`):
+  `env -u PYTHONPATH .venv-llm/bin/python scripts/llm_batch.py --phase test|submit|collect`.
+- API key: `~/.config/anthropic_key` (mode 600), read only by `scripts/llm_batch.py` at run time. Never commit it.
+- Attribution rollouts: `python scripts/attribute.py --phase run --suites test train other gen --out_dir results/attr/v3 --workers 8 --headless --device cuda:0`
+  (skips existing outputs). Arbitrary configs: `--jobs_file` with `replay_cfg` jobs.
+- Reports: `python scripts/attribution_v5.py`, `python scripts/attribution_v6.py --report`,
+  `python scripts/attribution_v7.py --phase report`.

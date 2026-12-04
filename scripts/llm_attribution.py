@@ -179,11 +179,30 @@ PROPOSER_SCHEMA_COUNTERFACTUAL = {
     "additionalProperties": False,
 }
 
+PROPOSER_SYSTEM_NEUTRAL = """You help diagnose sim-to-real gaps for a simulated Franka robot that lifts a cube to a goal.
+A recorded episode from the real system is replayed open loop (same commanded actions) in a simulator; the residual
+measures how far the replayed joint positions and torques are from the recording (normalised; the sensor-noise floor
+is given). No existing candidate explains this episode well.
+
+Task: find configuration changes under which the simulator reproduces this recorded episode.
+
+For every knob, consider both directions, increasing it and decreasing it, and state in knob_analysis what residual
+pattern each direction would produce and whether the summary supports it. Then propose candidates and, for each,
+say which features of the summary it explains.
+
+Every candidate must be directly executable: set ALL knobs, using the nominal value for knobs you do not change.
+Knobs (nominal value, allowed range):
+{knobs}
+Do not repeat the existing candidates listed in the summary. Mark each candidate as "do_nu" (a numerics / solver /
+actuator-model change) or "do_theta" (a physical parameter change). Give 3 to 5 candidates."""
+
 # prompt style -> (system prompt, output schema). "naive" is the first prompt; "counterfactual" states that the goal is
 # to reproduce the recording (not to make the simulator more accurate) and asks for both directions of every knob.
 PROMPT_STYLES = {
     "naive": (PROPOSER_SYSTEM, PROPOSER_SCHEMA),
     "counterfactual": (PROPOSER_SYSTEM_COUNTERFACTUAL, PROPOSER_SCHEMA_COUNTERFACTUAL),
+    # "neutral": the task, the knobs and their ranges, both directions per knob; no example of any direction
+    "neutral": (PROPOSER_SYSTEM_NEUTRAL, PROPOSER_SCHEMA_COUNTERFACTUAL),
 }
 
 
@@ -264,22 +283,36 @@ def restrict_context(summary: dict, context: str) -> dict:
     raise ValueError(context)
 
 
-def _call_api(system: str, user: str, schema: dict) -> tuple[dict, dict | None]:
-    """Messages API (needs the anthropic SDK and ANTHROPIC_API_KEY)."""
+def build_prompt(summary: dict, context: str, prompt_style: str) -> tuple[str, str, dict]:
+    """(system prompt, user message, output schema) for one proposer request."""
+    system_template, schema = PROMPT_STYLES[prompt_style]
+    user = "Episode summary (JSON):\n" + json.dumps(restrict_context(summary, context), indent=1)
+    return system_template.format(knobs=_knob_text()), user, schema
+
+
+def request_params(system: str, user: str, schema: dict) -> dict:
+    """Messages API parameters of one proposer request. No sampling parameters: claude-sonnet-5-5 samples only at its
+    defaults (temperature 1.0), and API version 2026-10-21 rejects the fields even at those values. No refusal
+    fallback."""
+    return {"model": PROPOSER_MODEL, "max_tokens": 16000, "system": system,
+            "messages": [{"role": "user", "content": user}],
+            "output_config": {"format": {"type": "json_schema", "schema": schema}}}
+
+
+def parse_reply(text: str) -> list[dict]:
+    """Validated candidates of one reply (at most 5)."""
+    reply = json.loads(text)
+    return [v for c in reply.get("candidates", [])[:5] if (v := validate_candidate(c)) is not None]
+
+
+def _call_api(system: str, user: str, schema: dict, api_key: str | None = None) -> tuple[dict, dict | None]:
+    """Messages API (anthropic SDK; key from ANTHROPIC_API_KEY unless given)."""
     import anthropic
 
-    client = anthropic.Anthropic()
+    client = anthropic.Anthropic(api_key=api_key) if api_key else anthropic.Anthropic()
     record = {}
     try:
-        response = client.beta.messages.create(
-            model=PROPOSER_MODEL,
-            max_tokens=16000,
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
-            system=system,
-            messages=[{"role": "user", "content": user}],
-            output_config={"format": {"type": "json_schema", "schema": schema}},
-        )
+        response = client.messages.create(**request_params(system, user, schema))
     except anthropic.RateLimitError as e:
         record["error"] = f"rate limited: {e.message}"
         return record, None

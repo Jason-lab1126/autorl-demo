@@ -1,0 +1,5722 @@
+{
+ "g01_env6": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 109.95
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 3.3214
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 3.1553
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 2.9392
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 3.0623
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 2.9142
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 2.908
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 2.6644
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 8.467
+   }
+  },
+  "best_existing_candidate": "fric_x0.2",
+  "best_residual_over_noise_floor": 167.4,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.046,
+    "position_dev_sd": 0.031
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.001,
+    "position_dev_sd": 0.005
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.011,
+    "position_dev_sd": 0.01
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.062,
+    "position_dev_sd": 0.035
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.018,
+    "position_dev_sd": 0.009
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.005,
+    "position_dev_sd": 0.194
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.01,
+    "position_dev_sd": 0.005
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.842,
+    "position_dev_sd": 1.148
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.899,
+    "position_dev_sd": 1.258
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-21",
+    "torque_dev_sd": 0.0,
+    "position_dev_sd": 0.0
+   },
+   "grasp_and_lift": {
+    "steps": "21-29",
+    "torque_dev_sd": 0.041,
+    "position_dev_sd": 0.019
+   },
+   "transport_and_hold": {
+    "steps": "29-250",
+    "torque_dev_sd": 0.381,
+    "position_dev_sd": 0.551
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g01_env7": {
+  "task_outcome": {
+   "success": true,
+   "final_cube_to_goal_cm": 1.98
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 0.6114
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 0.5486
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 0.5004
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 0.4776
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 0.7714
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 0.5083
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 3.5719
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 22.4791
+   }
+  },
+  "best_existing_candidate": "mass_x5",
+  "best_residual_over_noise_floor": 30.0,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.037,
+    "position_dev_sd": 0.027
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.023,
+    "position_dev_sd": 0.03
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.035,
+    "position_dev_sd": 0.041
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.079,
+    "position_dev_sd": 0.039
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.025,
+    "position_dev_sd": 0.017
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.037,
+    "position_dev_sd": 0.037
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.004,
+    "position_dev_sd": 0.002
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.255,
+    "position_dev_sd": 0.354
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.24,
+    "position_dev_sd": 0.34
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-20",
+    "torque_dev_sd": 0.0,
+    "position_dev_sd": 0.0
+   },
+   "grasp_and_lift": {
+    "steps": "20-30",
+    "torque_dev_sd": 0.035,
+    "position_dev_sd": 0.024
+   },
+   "transport_and_hold": {
+    "steps": "30-250",
+    "torque_dev_sd": 0.173,
+    "position_dev_sd": 0.217
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g05_env2": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 2.16
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 0.019
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 0.0291
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 0.059
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 0.1595
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 0.0323
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 0.0326
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 0.0426
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 20.3085
+   }
+  },
+  "best_existing_candidate": "nominal",
+  "best_residual_over_noise_floor": 1.2,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.0,
+    "position_dev_sd": 0.0
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.004,
+    "position_dev_sd": 0.008
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.003,
+    "position_dev_sd": 0.001
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.007,
+    "position_dev_sd": 0.004
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.025,
+    "position_dev_sd": 0.001
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.027,
+    "position_dev_sd": 0.001
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.0,
+    "position_dev_sd": 0.002
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.079,
+    "position_dev_sd": 0.018
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.026,
+    "position_dev_sd": 0.028
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-24",
+    "torque_dev_sd": 0.0,
+    "position_dev_sd": 0.0
+   },
+   "grasp_and_lift": {
+    "steps": "24-30",
+    "torque_dev_sd": 0.087,
+    "position_dev_sd": 0.062
+   },
+   "transport_and_hold": {
+    "steps": "30-250",
+    "torque_dev_sd": 0.019,
+    "position_dev_sd": 0.006
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g05_env4": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 3.19
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 0.0187
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 0.214
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 0.3968
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 3.2881
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 0.0304
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 0.5106
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 5.4082
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 99.1413
+   }
+  },
+  "best_existing_candidate": "nominal",
+  "best_residual_over_noise_floor": 1.2,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.001,
+    "position_dev_sd": 0.001
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.002,
+    "position_dev_sd": 0.004
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.002,
+    "position_dev_sd": 0.0
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.005,
+    "position_dev_sd": 0.003
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.024,
+    "position_dev_sd": 0.001
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.006,
+    "position_dev_sd": 0.007
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.0,
+    "position_dev_sd": 0.0
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.042,
+    "position_dev_sd": 0.005
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.088,
+    "position_dev_sd": 0.005
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-20",
+    "torque_dev_sd": 0.0,
+    "position_dev_sd": 0.0
+   },
+   "grasp_and_lift": {
+    "steps": "20-27",
+    "torque_dev_sd": 0.073,
+    "position_dev_sd": 0.015
+   },
+   "transport_and_hold": {
+    "steps": "27-250",
+    "torque_dev_sd": 0.019,
+    "position_dev_sd": 0.003
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g07_env7": {
+  "task_outcome": {
+   "success": true,
+   "final_cube_to_goal_cm": 1.48
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 6.3701
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 6.3393
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 6.3275
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 6.3509
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 6.3321
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 6.3409
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 5.9724
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 19.6947
+   }
+  },
+  "best_existing_candidate": "fric_x0.2",
+  "best_residual_over_noise_floor": 375.2,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.001,
+    "position_dev_sd": 0.01
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.018,
+    "position_dev_sd": 0.041
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.019,
+    "position_dev_sd": 0.006
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.039,
+    "position_dev_sd": 0.049
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.033,
+    "position_dev_sd": 0.009
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.015,
+    "position_dev_sd": 0.007
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.001,
+    "position_dev_sd": 0.004
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 1.332,
+    "position_dev_sd": 1.622
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 1.228,
+    "position_dev_sd": 1.781
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-26",
+    "torque_dev_sd": 0.0,
+    "position_dev_sd": 0.0
+   },
+   "grasp_and_lift": {
+    "steps": "26-33",
+    "torque_dev_sd": 0.04,
+    "position_dev_sd": 0.006
+   },
+   "transport_and_hold": {
+    "steps": "33-250",
+    "torque_dev_sd": 0.343,
+    "position_dev_sd": 0.451
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g10_env0": {
+  "task_outcome": {
+   "success": true,
+   "final_cube_to_goal_cm": 1.77
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 2.8974
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 2.8953
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 2.8987
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 2.8996
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 2.8978
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 2.8993
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 2.9052
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 66.9595
+   }
+  },
+  "best_existing_candidate": "mass_x2",
+  "best_residual_over_noise_floor": 181.9,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.064,
+    "position_dev_sd": 0.066
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.042,
+    "position_dev_sd": 0.079
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.052,
+    "position_dev_sd": 0.075
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.069,
+    "position_dev_sd": 0.059
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.077,
+    "position_dev_sd": 0.041
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.074,
+    "position_dev_sd": 0.039
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.003,
+    "position_dev_sd": 0.009
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 1.835,
+    "position_dev_sd": 1.295
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 1.836,
+    "position_dev_sd": 1.739
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-26",
+    "torque_dev_sd": 0.067,
+    "position_dev_sd": 0.061
+   },
+   "grasp_and_lift": {
+    "steps": "26-33",
+    "torque_dev_sd": 0.302,
+    "position_dev_sd": 0.201
+   },
+   "transport_and_hold": {
+    "steps": "33-250",
+    "torque_dev_sd": 0.501,
+    "position_dev_sd": 0.422
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g10_env1": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 2.22
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 2.8177
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 2.8198
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 2.8218
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 2.8243
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 2.8178
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 2.8177
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 2.8174
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 65.6251
+   }
+  },
+  "best_existing_candidate": "fric_x0.2",
+  "best_residual_over_noise_floor": 177.0,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.052,
+    "position_dev_sd": 0.049
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.045,
+    "position_dev_sd": 0.074
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.034,
+    "position_dev_sd": 0.055
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.089,
+    "position_dev_sd": 0.078
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.087,
+    "position_dev_sd": 0.049
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.093,
+    "position_dev_sd": 0.043
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.002,
+    "position_dev_sd": 0.004
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 1.744,
+    "position_dev_sd": 1.308
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 1.835,
+    "position_dev_sd": 1.75
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-22",
+    "torque_dev_sd": 0.072,
+    "position_dev_sd": 0.063
+   },
+   "grasp_and_lift": {
+    "steps": "22-29",
+    "torque_dev_sd": 0.317,
+    "position_dev_sd": 0.172
+   },
+   "transport_and_hold": {
+    "steps": "29-250",
+    "torque_dev_sd": 0.483,
+    "position_dev_sd": 0.417
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g10_env4": {
+  "task_outcome": {
+   "success": true,
+   "final_cube_to_goal_cm": 1.66
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 2.41
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 2.4074
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 2.4113
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 2.4122
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 2.4167
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 2.4192
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 2.4204
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 66.4436
+   }
+  },
+  "best_existing_candidate": "mass_x2",
+  "best_residual_over_noise_floor": 151.3,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.073,
+    "position_dev_sd": 0.072
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.059,
+    "position_dev_sd": 0.111
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.076,
+    "position_dev_sd": 0.105
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.084,
+    "position_dev_sd": 0.076
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.083,
+    "position_dev_sd": 0.033
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.095,
+    "position_dev_sd": 0.036
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.002,
+    "position_dev_sd": 0.005
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 1.419,
+    "position_dev_sd": 1.272
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 1.606,
+    "position_dev_sd": 1.687
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-21",
+    "torque_dev_sd": 0.051,
+    "position_dev_sd": 0.032
+   },
+   "grasp_and_lift": {
+    "steps": "21-29",
+    "torque_dev_sd": 0.403,
+    "position_dev_sd": 0.185
+   },
+   "transport_and_hold": {
+    "steps": "29-250",
+    "torque_dev_sd": 0.42,
+    "position_dev_sd": 0.417
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g10_env5": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 2.02
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 2.8332
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 2.8322
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 2.83
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 2.8263
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 2.8376
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 2.8425
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 2.8448
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 67.4135
+   }
+  },
+  "best_existing_candidate": "mass_x5",
+  "best_residual_over_noise_floor": 177.6,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.019,
+    "position_dev_sd": 0.014
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.051,
+    "position_dev_sd": 0.091
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.018,
+    "position_dev_sd": 0.024
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.069,
+    "position_dev_sd": 0.059
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.075,
+    "position_dev_sd": 0.045
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.131,
+    "position_dev_sd": 0.039
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.002,
+    "position_dev_sd": 0.004
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 1.415,
+    "position_dev_sd": 1.323
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 2.016,
+    "position_dev_sd": 1.767
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-19",
+    "torque_dev_sd": 0.056,
+    "position_dev_sd": 0.03
+   },
+   "grasp_and_lift": {
+    "steps": "19-26",
+    "torque_dev_sd": 0.388,
+    "position_dev_sd": 0.105
+   },
+   "transport_and_hold": {
+    "steps": "26-250",
+    "torque_dev_sd": 0.454,
+    "position_dev_sd": 0.412
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g10_env6": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 2.18
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 3.0754
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 3.0706
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 3.0874
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 3.0834
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 3.0755
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 3.076
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 3.076
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 50.2891
+   }
+  },
+  "best_existing_candidate": "mass_x2",
+  "best_residual_over_noise_floor": 192.9,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.086,
+    "position_dev_sd": 0.089
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.05,
+    "position_dev_sd": 0.093
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.099,
+    "position_dev_sd": 0.144
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.127,
+    "position_dev_sd": 0.111
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.072,
+    "position_dev_sd": 0.052
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.14,
+    "position_dev_sd": 0.116
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.002,
+    "position_dev_sd": 0.023
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 1.724,
+    "position_dev_sd": 1.11
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 2.163,
+    "position_dev_sd": 1.487
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-22",
+    "torque_dev_sd": 0.048,
+    "position_dev_sd": 0.031
+   },
+   "grasp_and_lift": {
+    "steps": "22-30",
+    "torque_dev_sd": 0.434,
+    "position_dev_sd": 0.231
+   },
+   "transport_and_hold": {
+    "steps": "30-250",
+    "torque_dev_sd": 0.543,
+    "position_dev_sd": 0.396
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g10_env7": {
+  "task_outcome": {
+   "success": true,
+   "final_cube_to_goal_cm": 1.69
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 2.6902
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 2.6689
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 2.6687
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 2.6695
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 2.6768
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 2.6799
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 2.6814
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 70.2104
+   }
+  },
+  "best_existing_candidate": "mass_x3",
+  "best_residual_over_noise_floor": 167.7,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.052,
+    "position_dev_sd": 0.053
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.055,
+    "position_dev_sd": 0.109
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.054,
+    "position_dev_sd": 0.076
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.097,
+    "position_dev_sd": 0.085
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.073,
+    "position_dev_sd": 0.046
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.135,
+    "position_dev_sd": 0.047
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.001,
+    "position_dev_sd": 0.003
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 1.386,
+    "position_dev_sd": 1.303
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 1.872,
+    "position_dev_sd": 1.726
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-26",
+    "torque_dev_sd": 0.064,
+    "position_dev_sd": 0.051
+   },
+   "grasp_and_lift": {
+    "steps": "26-33",
+    "torque_dev_sd": 0.339,
+    "position_dev_sd": 0.239
+   },
+   "transport_and_hold": {
+    "steps": "33-250",
+    "torque_dev_sd": 0.458,
+    "position_dev_sd": 0.428
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g11_env5": {
+  "task_outcome": {
+   "success": true,
+   "final_cube_to_goal_cm": 1.12
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 5.398
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 5.3315
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 5.4138
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 5.3334
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 5.3236
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 5.2076
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 5.1802
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 92.3786
+   }
+  },
+  "best_existing_candidate": "fric_x0.2",
+  "best_residual_over_noise_floor": 325.5,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.0,
+    "position_dev_sd": 0.001
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.018,
+    "position_dev_sd": 0.033
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.007,
+    "position_dev_sd": 0.002
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.031,
+    "position_dev_sd": 0.025
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.025,
+    "position_dev_sd": 0.003
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.033,
+    "position_dev_sd": 0.003
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.0,
+    "position_dev_sd": 0.003
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 1.324,
+    "position_dev_sd": 1.601
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 1.483,
+    "position_dev_sd": 1.851
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-20",
+    "torque_dev_sd": 0.0,
+    "position_dev_sd": 0.0
+   },
+   "grasp_and_lift": {
+    "steps": "20-29",
+    "torque_dev_sd": 0.012,
+    "position_dev_sd": 0.007
+   },
+   "transport_and_hold": {
+    "steps": "29-250",
+    "torque_dev_sd": 0.367,
+    "position_dev_sd": 0.442
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g12_env0": {
+  "task_outcome": {
+   "success": true,
+   "final_cube_to_goal_cm": 1.81
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 3.1375
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 3.0686
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 3.0704
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 3.1204
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 3.1429
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 3.1432
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 3.1435
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 65.663
+   }
+  },
+  "best_existing_candidate": "mass_x2",
+  "best_residual_over_noise_floor": 192.8,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.049,
+    "position_dev_sd": 0.038
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.034,
+    "position_dev_sd": 0.038
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.073,
+    "position_dev_sd": 0.093
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.09,
+    "position_dev_sd": 0.043
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.086,
+    "position_dev_sd": 0.037
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.051,
+    "position_dev_sd": 0.034
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.002,
+    "position_dev_sd": 0.01
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 1.988,
+    "position_dev_sd": 1.325
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 1.62,
+    "position_dev_sd": 1.755
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-22",
+    "torque_dev_sd": 0.052,
+    "position_dev_sd": 0.028
+   },
+   "grasp_and_lift": {
+    "steps": "22-29",
+    "torque_dev_sd": 0.244,
+    "position_dev_sd": 0.104
+   },
+   "transport_and_hold": {
+    "steps": "29-250",
+    "torque_dev_sd": 0.489,
+    "position_dev_sd": 0.418
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g12_env1": {
+  "task_outcome": {
+   "success": true,
+   "final_cube_to_goal_cm": 1.63
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 2.95
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 2.9499
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 2.9447
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 2.9435
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 2.9502
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 2.9504
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 2.9502
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 59.2317
+   }
+  },
+  "best_existing_candidate": "mass_x5",
+  "best_residual_over_noise_floor": 184.9,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.028,
+    "position_dev_sd": 0.021
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.044,
+    "position_dev_sd": 0.067
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.043,
+    "position_dev_sd": 0.049
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.097,
+    "position_dev_sd": 0.046
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.098,
+    "position_dev_sd": 0.031
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.088,
+    "position_dev_sd": 0.035
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.007,
+    "position_dev_sd": 0.002
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 1.889,
+    "position_dev_sd": 1.314
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 1.611,
+    "position_dev_sd": 1.757
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-19",
+    "torque_dev_sd": 0.036,
+    "position_dev_sd": 0.019
+   },
+   "grasp_and_lift": {
+    "steps": "19-27",
+    "torque_dev_sd": 0.29,
+    "position_dev_sd": 0.127
+   },
+   "transport_and_hold": {
+    "steps": "27-250",
+    "torque_dev_sd": 0.473,
+    "position_dev_sd": 0.408
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g12_env3": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 2.01
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 3.3017
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 3.304
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 3.3016
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 3.3007
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 3.3041
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 3.304
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 3.304
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 58.4509
+   }
+  },
+  "best_existing_candidate": "mass_x5",
+  "best_residual_over_noise_floor": 207.4,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.04,
+    "position_dev_sd": 0.033
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.039,
+    "position_dev_sd": 0.051
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.063,
+    "position_dev_sd": 0.081
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.09,
+    "position_dev_sd": 0.043
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.045,
+    "position_dev_sd": 0.032
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.153,
+    "position_dev_sd": 0.029
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.002,
+    "position_dev_sd": 0.005
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 1.456,
+    "position_dev_sd": 1.34
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 2.265,
+    "position_dev_sd": 1.783
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-19",
+    "torque_dev_sd": 0.058,
+    "position_dev_sd": 0.029
+   },
+   "grasp_and_lift": {
+    "steps": "19-27",
+    "torque_dev_sd": 0.37,
+    "position_dev_sd": 0.172
+   },
+   "transport_and_hold": {
+    "steps": "27-250",
+    "torque_dev_sd": 0.499,
+    "position_dev_sd": 0.415
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g12_env4": {
+  "task_outcome": {
+   "success": true,
+   "final_cube_to_goal_cm": 1.82
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 3.2953
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 3.2976
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 3.2979
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 3.2975
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 3.2975
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 3.2838
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 3.2826
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 56.0174
+   }
+  },
+  "best_existing_candidate": "fric_x0.2",
+  "best_residual_over_noise_floor": 206.2,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.067,
+    "position_dev_sd": 0.066
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.043,
+    "position_dev_sd": 0.052
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.055,
+    "position_dev_sd": 0.081
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.065,
+    "position_dev_sd": 0.031
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.092,
+    "position_dev_sd": 0.035
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.08,
+    "position_dev_sd": 0.038
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.006,
+    "position_dev_sd": 0.009
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 2.034,
+    "position_dev_sd": 1.269
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 1.919,
+    "position_dev_sd": 1.72
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-24",
+    "torque_dev_sd": 0.076,
+    "position_dev_sd": 0.06
+   },
+   "grasp_and_lift": {
+    "steps": "24-32",
+    "torque_dev_sd": 0.23,
+    "position_dev_sd": 0.151
+   },
+   "transport_and_hold": {
+    "steps": "32-250",
+    "torque_dev_sd": 0.539,
+    "position_dev_sd": 0.408
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g12_env5": {
+  "task_outcome": {
+   "success": true,
+   "final_cube_to_goal_cm": 1.87
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 3.0157
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 3.0195
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 3.0156
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 3.0102
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 3.0186
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 3.0207
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 3.0234
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 62.7418
+   }
+  },
+  "best_existing_candidate": "mass_x5",
+  "best_residual_over_noise_floor": 189.1,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.042,
+    "position_dev_sd": 0.033
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.049,
+    "position_dev_sd": 0.059
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.039,
+    "position_dev_sd": 0.049
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.07,
+    "position_dev_sd": 0.034
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.08,
+    "position_dev_sd": 0.046
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.072,
+    "position_dev_sd": 0.027
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.002,
+    "position_dev_sd": 0.002
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 1.723,
+    "position_dev_sd": 1.329
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 1.763,
+    "position_dev_sd": 1.787
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-19",
+    "torque_dev_sd": 0.067,
+    "position_dev_sd": 0.046
+   },
+   "grasp_and_lift": {
+    "steps": "19-27",
+    "torque_dev_sd": 0.273,
+    "position_dev_sd": 0.164
+   },
+   "transport_and_hold": {
+    "steps": "27-250",
+    "torque_dev_sd": 0.463,
+    "position_dev_sd": 0.409
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g12_env6": {
+  "task_outcome": {
+   "success": true,
+   "final_cube_to_goal_cm": 1.29
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 3.2974
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 3.3025
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 3.3026
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 3.3025
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 3.2976
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 3.2977
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 3.297
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 65.9187
+   }
+  },
+  "best_existing_candidate": "fric_x0.2",
+  "best_residual_over_noise_floor": 207.2,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.035,
+    "position_dev_sd": 0.026
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.041,
+    "position_dev_sd": 0.045
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.048,
+    "position_dev_sd": 0.058
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.101,
+    "position_dev_sd": 0.048
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.084,
+    "position_dev_sd": 0.028
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.039,
+    "position_dev_sd": 0.043
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.001,
+    "position_dev_sd": 0.002
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 2.207,
+    "position_dev_sd": 1.312
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 1.749,
+    "position_dev_sd": 1.756
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-21",
+    "torque_dev_sd": 0.044,
+    "position_dev_sd": 0.025
+   },
+   "grasp_and_lift": {
+    "steps": "21-28",
+    "torque_dev_sd": 0.244,
+    "position_dev_sd": 0.097
+   },
+   "transport_and_hold": {
+    "steps": "28-250",
+    "torque_dev_sd": 0.527,
+    "position_dev_sd": 0.41
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g12_env7": {
+  "task_outcome": {
+   "success": true,
+   "final_cube_to_goal_cm": 1.61
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 3.0367
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 3.0349
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 3.0357
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 3.0332
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 3.0433
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 3.0428
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 3.0379
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 55.3983
+   }
+  },
+  "best_existing_candidate": "mass_x5",
+  "best_residual_over_noise_floor": 190.6,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.025,
+    "position_dev_sd": 0.016
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.054,
+    "position_dev_sd": 0.073
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.032,
+    "position_dev_sd": 0.039
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.08,
+    "position_dev_sd": 0.039
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.06,
+    "position_dev_sd": 0.025
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.107,
+    "position_dev_sd": 0.027
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.0,
+    "position_dev_sd": 0.001
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 1.778,
+    "position_dev_sd": 1.305
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 1.825,
+    "position_dev_sd": 1.751
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-20",
+    "torque_dev_sd": 0.03,
+    "position_dev_sd": 0.017
+   },
+   "grasp_and_lift": {
+    "steps": "20-28",
+    "torque_dev_sd": 0.206,
+    "position_dev_sd": 0.101
+   },
+   "transport_and_hold": {
+    "steps": "28-250",
+    "torque_dev_sd": 0.486,
+    "position_dev_sd": 0.405
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g16_env7": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 2.92
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 5.7908
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 5.5481
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 5.5602
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 5.5276
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 5.7099
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 5.5818
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 5.5432
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 25.6024
+   }
+  },
+  "best_existing_candidate": "mass_x5",
+  "best_residual_over_noise_floor": 347.3,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.0,
+    "position_dev_sd": 0.002
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.036,
+    "position_dev_sd": 0.067
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.013,
+    "position_dev_sd": 0.002
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.082,
+    "position_dev_sd": 0.051
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.11,
+    "position_dev_sd": 0.011
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.068,
+    "position_dev_sd": 0.022
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.003,
+    "position_dev_sd": 0.016
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 2.614,
+    "position_dev_sd": 3.073
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 2.728,
+    "position_dev_sd": 3.993
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-21",
+    "torque_dev_sd": 0.0,
+    "position_dev_sd": 0.0
+   },
+   "grasp_and_lift": {
+    "steps": "21-52",
+    "torque_dev_sd": 0.097,
+    "position_dev_sd": 0.049
+   },
+   "transport_and_hold": {
+    "steps": "52-250",
+    "torque_dev_sd": 0.778,
+    "position_dev_sd": 1.008
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g19_env1": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 2.08
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 4.8558
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 4.9102
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 4.9253
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 4.3508
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 4.8451
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 4.2875
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 4.4475
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 64.0621
+   }
+  },
+  "best_existing_candidate": "fric_x0.3",
+  "best_residual_over_noise_floor": 269.4,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.001,
+    "position_dev_sd": 0.009
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.098,
+    "position_dev_sd": 0.192
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.052,
+    "position_dev_sd": 0.015
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.187,
+    "position_dev_sd": 0.163
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.1,
+    "position_dev_sd": 0.008
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.083,
+    "position_dev_sd": 0.019
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.002,
+    "position_dev_sd": 0.018
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 1.576,
+    "position_dev_sd": 1.743
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 1.644,
+    "position_dev_sd": 2.173
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-22",
+    "torque_dev_sd": 0.0,
+    "position_dev_sd": 0.0
+   },
+   "grasp_and_lift": {
+    "steps": "22-29",
+    "torque_dev_sd": 0.076,
+    "position_dev_sd": 0.046
+   },
+   "transport_and_hold": {
+    "steps": "29-250",
+    "torque_dev_sd": 0.468,
+    "position_dev_sd": 0.544
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g23_env5": {
+  "task_outcome": {
+   "success": true,
+   "final_cube_to_goal_cm": 1.33
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 5.7518
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 5.7429
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 5.7462
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 5.7496
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 5.7466
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 5.6289
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 5.6388
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 97.3558
+   }
+  },
+  "best_existing_candidate": "fric_x0.3",
+  "best_residual_over_noise_floor": 353.7,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.0,
+    "position_dev_sd": 0.001
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.028,
+    "position_dev_sd": 0.051
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.012,
+    "position_dev_sd": 0.003
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.082,
+    "position_dev_sd": 0.054
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.081,
+    "position_dev_sd": 0.003
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.052,
+    "position_dev_sd": 0.005
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.0,
+    "position_dev_sd": 0.001
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 2.577,
+    "position_dev_sd": 3.311
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 2.804,
+    "position_dev_sd": 4.021
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-20",
+    "torque_dev_sd": 0.0,
+    "position_dev_sd": 0.0
+   },
+   "grasp_and_lift": {
+    "steps": "20-48",
+    "torque_dev_sd": 0.254,
+    "position_dev_sd": 0.218
+   },
+   "transport_and_hold": {
+    "steps": "48-250",
+    "torque_dev_sd": 0.74,
+    "position_dev_sd": 0.994
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g27_env0": {
+  "task_outcome": {
+   "success": true,
+   "final_cube_to_goal_cm": 1.32
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 1.4813
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 1.1365
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 0.8371
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 5.3457
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 1.2354
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 1.1866
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 5.2644
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 63.3916
+   }
+  },
+  "best_existing_candidate": "mass_x3",
+  "best_residual_over_noise_floor": 52.6,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.009,
+    "position_dev_sd": 0.003
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.006,
+    "position_dev_sd": 0.011
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.011,
+    "position_dev_sd": 0.007
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.049,
+    "position_dev_sd": 0.027
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.008,
+    "position_dev_sd": 0.012
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.069,
+    "position_dev_sd": 0.029
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.027,
+    "position_dev_sd": 0.007
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.297,
+    "position_dev_sd": 0.399
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.399,
+    "position_dev_sd": 0.444
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-27",
+    "torque_dev_sd": 0.0,
+    "position_dev_sd": 0.0
+   },
+   "grasp_and_lift": {
+    "steps": "27-35",
+    "torque_dev_sd": 0.045,
+    "position_dev_sd": 0.024
+   },
+   "transport_and_hold": {
+    "steps": "35-250",
+    "torque_dev_sd": 0.21,
+    "position_dev_sd": 0.232
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g33_env1": {
+  "task_outcome": {
+   "success": true,
+   "final_cube_to_goal_cm": 1.53
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 3.3777
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 3.3773
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 3.3718
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 3.3756
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 3.3806
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 3.3829
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 3.3747
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 63.9057
+   }
+  },
+  "best_existing_candidate": "mass_x3",
+  "best_residual_over_noise_floor": 211.8,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.036,
+    "position_dev_sd": 0.024
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.047,
+    "position_dev_sd": 0.089
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.047,
+    "position_dev_sd": 0.04
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.132,
+    "position_dev_sd": 0.124
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.124,
+    "position_dev_sd": 0.043
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.097,
+    "position_dev_sd": 0.053
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.002,
+    "position_dev_sd": 0.002
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 2.22,
+    "position_dev_sd": 1.315
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 2.377,
+    "position_dev_sd": 1.822
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-22",
+    "torque_dev_sd": 0.055,
+    "position_dev_sd": 0.031
+   },
+   "grasp_and_lift": {
+    "steps": "22-28",
+    "torque_dev_sd": 0.366,
+    "position_dev_sd": 0.13
+   },
+   "transport_and_hold": {
+    "steps": "28-250",
+    "torque_dev_sd": 0.62,
+    "position_dev_sd": 0.433
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g33_env2": {
+  "task_outcome": {
+   "success": true,
+   "final_cube_to_goal_cm": 1.75
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 2.9679
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 2.9708
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 2.9712
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 2.9703
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 2.9677
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 2.9673
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 2.9668
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 64.6298
+   }
+  },
+  "best_existing_candidate": "fric_x0.2",
+  "best_residual_over_noise_floor": 186.4,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.103,
+    "position_dev_sd": 0.081
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.051,
+    "position_dev_sd": 0.083
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.136,
+    "position_dev_sd": 0.13
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.124,
+    "position_dev_sd": 0.117
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.122,
+    "position_dev_sd": 0.051
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.045,
+    "position_dev_sd": 0.08
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.001,
+    "position_dev_sd": 0.018
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 2.164,
+    "position_dev_sd": 1.202
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 1.907,
+    "position_dev_sd": 1.822
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-23",
+    "torque_dev_sd": 0.059,
+    "position_dev_sd": 0.029
+   },
+   "grasp_and_lift": {
+    "steps": "23-30",
+    "torque_dev_sd": 0.262,
+    "position_dev_sd": 0.236
+   },
+   "transport_and_hold": {
+    "steps": "30-250",
+    "torque_dev_sd": 0.573,
+    "position_dev_sd": 0.442
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g33_env5": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 2.15
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 3.9474
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 3.9545
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 3.9535
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 3.9447
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 3.9509
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 3.945
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 3.9442
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 63.7708
+   }
+  },
+  "best_existing_candidate": "fric_x0.2",
+  "best_residual_over_noise_floor": 247.8,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.096,
+    "position_dev_sd": 0.066
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.051,
+    "position_dev_sd": 0.075
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.106,
+    "position_dev_sd": 0.1
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.121,
+    "position_dev_sd": 0.115
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.141,
+    "position_dev_sd": 0.048
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.097,
+    "position_dev_sd": 0.091
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.001,
+    "position_dev_sd": 0.003
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 2.367,
+    "position_dev_sd": 1.271
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 2.986,
+    "position_dev_sd": 1.83
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-20",
+    "torque_dev_sd": 0.04,
+    "position_dev_sd": 0.02
+   },
+   "grasp_and_lift": {
+    "steps": "20-27",
+    "torque_dev_sd": 0.257,
+    "position_dev_sd": 0.194
+   },
+   "transport_and_hold": {
+    "steps": "27-250",
+    "torque_dev_sd": 0.732,
+    "position_dev_sd": 0.44
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g33_env6": {
+  "task_outcome": {
+   "success": true,
+   "final_cube_to_goal_cm": 1.59
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 2.8911
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 2.8926
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 2.8945
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 2.8871
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 2.8926
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 2.8958
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 2.8957
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 68.4293
+   }
+  },
+  "best_existing_candidate": "mass_x5",
+  "best_residual_over_noise_floor": 181.4,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.061,
+    "position_dev_sd": 0.042
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.034,
+    "position_dev_sd": 0.052
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.076,
+    "position_dev_sd": 0.068
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.096,
+    "position_dev_sd": 0.089
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.117,
+    "position_dev_sd": 0.04
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.102,
+    "position_dev_sd": 0.065
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.001,
+    "position_dev_sd": 0.002
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 1.956,
+    "position_dev_sd": 1.289
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 1.856,
+    "position_dev_sd": 1.766
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-25",
+    "torque_dev_sd": 0.066,
+    "position_dev_sd": 0.04
+   },
+   "grasp_and_lift": {
+    "steps": "25-32",
+    "torque_dev_sd": 0.473,
+    "position_dev_sd": 0.152
+   },
+   "transport_and_hold": {
+    "steps": "32-250",
+    "torque_dev_sd": 0.525,
+    "position_dev_sd": 0.425
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "g33_env7": {
+  "task_outcome": {
+   "success": true,
+   "final_cube_to_goal_cm": 1.58
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 3.1284
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 3.1401
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 3.1381
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 3.1356
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 3.1288
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 3.1289
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 3.1289
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 66.0939
+   }
+  },
+  "best_existing_candidate": "nominal",
+  "best_residual_over_noise_floor": 196.6,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.027,
+    "position_dev_sd": 0.015
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.043,
+    "position_dev_sd": 0.062
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.031,
+    "position_dev_sd": 0.025
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.113,
+    "position_dev_sd": 0.107
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.112,
+    "position_dev_sd": 0.037
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.142,
+    "position_dev_sd": 0.054
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.005,
+    "position_dev_sd": 0.018
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 2.153,
+    "position_dev_sd": 1.288
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 2.254,
+    "position_dev_sd": 1.776
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-20",
+    "torque_dev_sd": 0.036,
+    "position_dev_sd": 0.017
+   },
+   "grasp_and_lift": {
+    "steps": "20-27",
+    "torque_dev_sd": 0.454,
+    "position_dev_sd": 0.173
+   },
+   "transport_and_hold": {
+    "steps": "27-250",
+    "torque_dev_sd": 0.59,
+    "position_dev_sd": 0.414
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o02_env0": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 5.71
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 14.5479
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 14.6189
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 14.6188
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 14.4884
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 12.1427
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 13.6596
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 14.4478
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 73.9059
+   }
+  },
+  "best_existing_candidate": "fric_x0.5",
+  "best_residual_over_noise_floor": 762.9,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.675,
+    "position_dev_sd": 0.183
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.372,
+    "position_dev_sd": 0.105
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.698,
+    "position_dev_sd": 0.238
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.877,
+    "position_dev_sd": 0.118
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.592,
+    "position_dev_sd": 0.275
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.659,
+    "position_dev_sd": 0.287
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.073,
+    "position_dev_sd": 0.028
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.935,
+    "position_dev_sd": 0.98
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 1.063,
+    "position_dev_sd": 1.036
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-29",
+    "torque_dev_sd": 0.289,
+    "position_dev_sd": 0.17
+   },
+   "grasp_and_lift": {
+    "steps": "29-40",
+    "torque_dev_sd": 0.654,
+    "position_dev_sd": 0.258
+   },
+   "transport_and_hold": {
+    "steps": "40-250",
+    "torque_dev_sd": 0.712,
+    "position_dev_sd": 0.393
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o02_env1": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 54.67
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 9.9847
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 9.3831
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 9.6808
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 9.7938
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 9.8836
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 10.5462
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 10.7265
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 11.2372
+   }
+  },
+  "best_existing_candidate": "mass_x2",
+  "best_residual_over_noise_floor": 589.5,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.686,
+    "position_dev_sd": 0.25
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.38,
+    "position_dev_sd": 0.204
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.881,
+    "position_dev_sd": 0.433
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.768,
+    "position_dev_sd": 0.229
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.482,
+    "position_dev_sd": 0.43
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.642,
+    "position_dev_sd": 0.419
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.36,
+    "position_dev_sd": 0.087
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.258,
+    "position_dev_sd": 0.177
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.389,
+    "position_dev_sd": 0.086
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-31",
+    "torque_dev_sd": 0.498,
+    "position_dev_sd": 0.235
+   },
+   "grasp_and_lift": {
+    "steps": "31-94",
+    "torque_dev_sd": 0.718,
+    "position_dev_sd": 0.358
+   },
+   "transport_and_hold": {
+    "steps": "94-250",
+    "torque_dev_sd": null,
+    "position_dev_sd": null
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o02_env2": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 114.2
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 11.0119
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 11.1279
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 11.122
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 11.0133
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 11.0768
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 11.0855
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 11.0785
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 37.3647
+   }
+  },
+  "best_existing_candidate": "nominal",
+  "best_residual_over_noise_floor": 691.9,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.631,
+    "position_dev_sd": 0.175
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.402,
+    "position_dev_sd": 0.125
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.65,
+    "position_dev_sd": 0.241
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.753,
+    "position_dev_sd": 0.13
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.543,
+    "position_dev_sd": 0.257
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.652,
+    "position_dev_sd": 0.286
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.217,
+    "position_dev_sd": 0.073
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.854,
+    "position_dev_sd": 0.919
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.909,
+    "position_dev_sd": 0.964
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-26",
+    "torque_dev_sd": 0.55,
+    "position_dev_sd": 0.159
+   },
+   "grasp_and_lift": {
+    "steps": "26-37",
+    "torque_dev_sd": 0.715,
+    "position_dev_sd": 0.274
+   },
+   "transport_and_hold": {
+    "steps": "37-250",
+    "torque_dev_sd": 0.632,
+    "position_dev_sd": 0.409
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o02_env3": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 64.42
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 9.1971
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 9.4498
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 9.6028
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 9.7742
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 9.3988
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 9.1533
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 9.0851
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 13.2029
+   }
+  },
+  "best_existing_candidate": "fric_x0.2",
+  "best_residual_over_noise_floor": 570.8,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.631,
+    "position_dev_sd": 0.236
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.469,
+    "position_dev_sd": 0.23
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.636,
+    "position_dev_sd": 0.376
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.701,
+    "position_dev_sd": 0.142
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.463,
+    "position_dev_sd": 0.396
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.608,
+    "position_dev_sd": 0.46
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.73,
+    "position_dev_sd": 0.098
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.601,
+    "position_dev_sd": 0.33
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.465,
+    "position_dev_sd": 0.325
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-26",
+    "torque_dev_sd": 0.567,
+    "position_dev_sd": 0.218
+   },
+   "grasp_and_lift": {
+    "steps": "26-250",
+    "torque_dev_sd": 0.592,
+    "position_dev_sd": 0.296
+   },
+   "transport_and_hold": {
+    "steps": "250-250",
+    "torque_dev_sd": null,
+    "position_dev_sd": null
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o02_env4": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 32.99
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 14.0323
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 13.9295
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 13.8896
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 13.9084
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 13.9381
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 14.0429
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 14.1433
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 64.6783
+   }
+  },
+  "best_existing_candidate": "mass_x3",
+  "best_residual_over_noise_floor": 872.7,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.729,
+    "position_dev_sd": 0.171
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.457,
+    "position_dev_sd": 0.1
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.704,
+    "position_dev_sd": 0.241
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.846,
+    "position_dev_sd": 0.117
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.648,
+    "position_dev_sd": 0.248
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.682,
+    "position_dev_sd": 0.284
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.172,
+    "position_dev_sd": 0.032
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 1.244,
+    "position_dev_sd": 1.409
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 1.219,
+    "position_dev_sd": 1.351
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-26",
+    "torque_dev_sd": 0.428,
+    "position_dev_sd": 0.162
+   },
+   "grasp_and_lift": {
+    "steps": "26-54",
+    "torque_dev_sd": 1.026,
+    "position_dev_sd": 0.207
+   },
+   "transport_and_hold": {
+    "steps": "54-250",
+    "torque_dev_sd": 0.747,
+    "position_dev_sd": 0.509
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o02_env5": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 36.41
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 10.592
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 10.7434
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 10.7107
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 10.6977
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 10.5289
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 10.8419
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 10.5046
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 26.5389
+   }
+  },
+  "best_existing_candidate": "fric_x0.2",
+  "best_residual_over_noise_floor": 660.0,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.693,
+    "position_dev_sd": 0.225
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.493,
+    "position_dev_sd": 0.234
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.722,
+    "position_dev_sd": 0.388
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.673,
+    "position_dev_sd": 0.257
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.609,
+    "position_dev_sd": 0.425
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.519,
+    "position_dev_sd": 0.77
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.716,
+    "position_dev_sd": 0.095
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.635,
+    "position_dev_sd": 0.587
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.505,
+    "position_dev_sd": 0.374
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-26",
+    "torque_dev_sd": 0.602,
+    "position_dev_sd": 0.234
+   },
+   "grasp_and_lift": {
+    "steps": "26-250",
+    "torque_dev_sd": 0.62,
+    "position_dev_sd": 0.389
+   },
+   "transport_and_hold": {
+    "steps": "250-250",
+    "torque_dev_sd": null,
+    "position_dev_sd": null
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o02_env6": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 9.99
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 12.5129
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 12.5176
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 12.5652
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 12.6026
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 12.5195
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 12.5257
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 12.5387
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 58.7854
+   }
+  },
+  "best_existing_candidate": "nominal",
+  "best_residual_over_noise_floor": 786.2,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.66,
+    "position_dev_sd": 0.176
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.45,
+    "position_dev_sd": 0.104
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.652,
+    "position_dev_sd": 0.242
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.796,
+    "position_dev_sd": 0.119
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.543,
+    "position_dev_sd": 0.271
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.622,
+    "position_dev_sd": 0.296
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.176,
+    "position_dev_sd": 0.029
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 1.115,
+    "position_dev_sd": 1.331
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 1.007,
+    "position_dev_sd": 1.2
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-26",
+    "torque_dev_sd": 0.471,
+    "position_dev_sd": 0.154
+   },
+   "grasp_and_lift": {
+    "steps": "26-80",
+    "torque_dev_sd": 0.449,
+    "position_dev_sd": 0.224
+   },
+   "transport_and_hold": {
+    "steps": "80-250",
+    "torque_dev_sd": 0.769,
+    "position_dev_sd": 0.521
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o02_env7": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 51.82
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 8.1348
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 8.1273
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 8.3295
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 8.0798
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 8.1036
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 8.2416
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 7.834
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 12.5448
+   }
+  },
+  "best_existing_candidate": "fric_x0.2",
+  "best_residual_over_noise_floor": 492.2,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.504,
+    "position_dev_sd": 0.244
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.457,
+    "position_dev_sd": 0.214
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.547,
+    "position_dev_sd": 0.354
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.672,
+    "position_dev_sd": 0.209
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.662,
+    "position_dev_sd": 0.426
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.488,
+    "position_dev_sd": 0.463
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.605,
+    "position_dev_sd": 0.098
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.498,
+    "position_dev_sd": 0.394
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.617,
+    "position_dev_sd": 0.349
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-30",
+    "torque_dev_sd": 0.39,
+    "position_dev_sd": 0.256
+   },
+   "grasp_and_lift": {
+    "steps": "30-250",
+    "torque_dev_sd": 0.584,
+    "position_dev_sd": 0.312
+   },
+   "transport_and_hold": {
+    "steps": "250-250",
+    "torque_dev_sd": null,
+    "position_dev_sd": null
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o08_env0": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 71.95
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 8.9334
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 7.7856
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 8.8441
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 8.067
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 8.8457
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 8.8071
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 8.8397
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 18.565
+   }
+  },
+  "best_existing_candidate": "mass_x2",
+  "best_residual_over_noise_floor": 489.2,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.6,
+    "position_dev_sd": 0.167
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.469,
+    "position_dev_sd": 0.209
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.627,
+    "position_dev_sd": 0.233
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.627,
+    "position_dev_sd": 0.184
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.502,
+    "position_dev_sd": 0.289
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.51,
+    "position_dev_sd": 0.307
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.493,
+    "position_dev_sd": 0.106
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.513,
+    "position_dev_sd": 0.429
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.569,
+    "position_dev_sd": 0.437
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-27",
+    "torque_dev_sd": 0.488,
+    "position_dev_sd": 0.188
+   },
+   "grasp_and_lift": {
+    "steps": "27-136",
+    "torque_dev_sd": 0.561,
+    "position_dev_sd": 0.26
+   },
+   "transport_and_hold": {
+    "steps": "136-250",
+    "torque_dev_sd": 0.543,
+    "position_dev_sd": 0.309
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o08_env1": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 46.74
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 11.8946
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 11.8907
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 11.9512
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 11.9578
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 12.2454
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 11.9273
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 11.8998
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 16.1367
+   }
+  },
+  "best_existing_candidate": "mass_x2",
+  "best_residual_over_noise_floor": 747.1,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.629,
+    "position_dev_sd": 0.196
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.611,
+    "position_dev_sd": 0.339
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.661,
+    "position_dev_sd": 0.33
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.924,
+    "position_dev_sd": 0.306
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.657,
+    "position_dev_sd": 0.435
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.676,
+    "position_dev_sd": 0.47
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.666,
+    "position_dev_sd": 0.155
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.733,
+    "position_dev_sd": 0.398
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.714,
+    "position_dev_sd": 0.509
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-27",
+    "torque_dev_sd": 0.606,
+    "position_dev_sd": 0.263
+   },
+   "grasp_and_lift": {
+    "steps": "27-94",
+    "torque_dev_sd": 0.662,
+    "position_dev_sd": 0.375
+   },
+   "transport_and_hold": {
+    "steps": "94-250",
+    "torque_dev_sd": 0.727,
+    "position_dev_sd": 0.352
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o08_env2": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 54.93
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 6.6034
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 6.4419
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 6.6487
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 6.5387
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 6.5953
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 6.7407
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 7.1161
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 12.0554
+   }
+  },
+  "best_existing_candidate": "mass_x2",
+  "best_residual_over_noise_floor": 404.7,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.563,
+    "position_dev_sd": 0.18
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.345,
+    "position_dev_sd": 0.212
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.555,
+    "position_dev_sd": 0.248
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.52,
+    "position_dev_sd": 0.17
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.452,
+    "position_dev_sd": 0.294
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.469,
+    "position_dev_sd": 0.341
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.53,
+    "position_dev_sd": 0.1
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.407,
+    "position_dev_sd": 0.319
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.477,
+    "position_dev_sd": 0.321
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-28",
+    "torque_dev_sd": 0.453,
+    "position_dev_sd": 0.176
+   },
+   "grasp_and_lift": {
+    "steps": "28-85",
+    "torque_dev_sd": 0.564,
+    "position_dev_sd": 0.258
+   },
+   "transport_and_hold": {
+    "steps": "85-250",
+    "torque_dev_sd": 0.455,
+    "position_dev_sd": 0.249
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o08_env3": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 21.5
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 14.8955
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 15.1147
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 14.4982
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 14.6034
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 14.7063
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 14.7909
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 14.5776
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 46.0204
+   }
+  },
+  "best_existing_candidate": "mass_x3",
+  "best_residual_over_noise_floor": 910.9,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.802,
+    "position_dev_sd": 0.262
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.627,
+    "position_dev_sd": 0.26
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.801,
+    "position_dev_sd": 0.367
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.945,
+    "position_dev_sd": 0.227
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.591,
+    "position_dev_sd": 0.401
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.745,
+    "position_dev_sd": 0.417
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.378,
+    "position_dev_sd": 0.11
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.983,
+    "position_dev_sd": 0.941
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 1.072,
+    "position_dev_sd": 0.981
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-26",
+    "torque_dev_sd": 0.547,
+    "position_dev_sd": 0.246
+   },
+   "grasp_and_lift": {
+    "steps": "26-127",
+    "torque_dev_sd": 0.708,
+    "position_dev_sd": 0.302
+   },
+   "transport_and_hold": {
+    "steps": "127-250",
+    "torque_dev_sd": 0.871,
+    "position_dev_sd": 0.596
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o08_env4": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 55.31
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 9.9831
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 8.1479
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 10.0038
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 9.4426
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 10.0254
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 10.0522
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 9.5086
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 13.7715
+   }
+  },
+  "best_existing_candidate": "mass_x2",
+  "best_residual_over_noise_floor": 511.9,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.703,
+    "position_dev_sd": 0.186
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.471,
+    "position_dev_sd": 0.178
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.732,
+    "position_dev_sd": 0.236
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.729,
+    "position_dev_sd": 0.194
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.546,
+    "position_dev_sd": 0.29
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.411,
+    "position_dev_sd": 0.33
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.336,
+    "position_dev_sd": 0.114
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.365,
+    "position_dev_sd": 0.291
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.439,
+    "position_dev_sd": 0.256
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-26",
+    "torque_dev_sd": 0.524,
+    "position_dev_sd": 0.183
+   },
+   "grasp_and_lift": {
+    "steps": "26-37",
+    "torque_dev_sd": 0.585,
+    "position_dev_sd": 0.209
+   },
+   "transport_and_hold": {
+    "steps": "37-250",
+    "torque_dev_sd": 0.507,
+    "position_dev_sd": 0.275
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o08_env5": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 44.13
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 10.7956
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 11.1045
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 10.7246
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 10.5884
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 10.4059
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 10.9135
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 11.1401
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 24.6784
+   }
+  },
+  "best_existing_candidate": "fric_x0.5",
+  "best_residual_over_noise_floor": 653.8,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.67,
+    "position_dev_sd": 0.231
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.575,
+    "position_dev_sd": 0.264
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.693,
+    "position_dev_sd": 0.348
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.867,
+    "position_dev_sd": 0.246
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.469,
+    "position_dev_sd": 0.417
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.697,
+    "position_dev_sd": 0.453
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.681,
+    "position_dev_sd": 0.134
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.619,
+    "position_dev_sd": 0.343
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.612,
+    "position_dev_sd": 0.364
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-29",
+    "torque_dev_sd": 0.601,
+    "position_dev_sd": 0.243
+   },
+   "grasp_and_lift": {
+    "steps": "29-250",
+    "torque_dev_sd": 0.66,
+    "position_dev_sd": 0.32
+   },
+   "transport_and_hold": {
+    "steps": "250-250",
+    "torque_dev_sd": null,
+    "position_dev_sd": null
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o08_env6": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 60.88
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 7.7807
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 7.6489
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 7.6324
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 7.5951
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 7.7284
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 7.4966
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 7.4833
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 17.9403
+   }
+  },
+  "best_existing_candidate": "fric_x0.2",
+  "best_residual_over_noise_floor": 470.2,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.62,
+    "position_dev_sd": 0.147
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.423,
+    "position_dev_sd": 0.201
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.568,
+    "position_dev_sd": 0.295
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.747,
+    "position_dev_sd": 0.195
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.409,
+    "position_dev_sd": 0.293
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.576,
+    "position_dev_sd": 0.313
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.547,
+    "position_dev_sd": 0.101
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.471,
+    "position_dev_sd": 0.31
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.378,
+    "position_dev_sd": 0.266
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-29",
+    "torque_dev_sd": 0.424,
+    "position_dev_sd": 0.18
+   },
+   "grasp_and_lift": {
+    "steps": "29-250",
+    "torque_dev_sd": 0.54,
+    "position_dev_sd": 0.243
+   },
+   "transport_and_hold": {
+    "steps": "250-250",
+    "torque_dev_sd": null,
+    "position_dev_sd": null
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o08_env7": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 46.64
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 14.0978
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 13.3941
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 15.0548
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 15.4734
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 13.6775
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 13.6248
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 13.4598
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 59.1855
+   }
+  },
+  "best_existing_candidate": "mass_x2",
+  "best_residual_over_noise_floor": 841.5,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.868,
+    "position_dev_sd": 0.296
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.542,
+    "position_dev_sd": 0.337
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.998,
+    "position_dev_sd": 0.273
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.873,
+    "position_dev_sd": 0.347
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.738,
+    "position_dev_sd": 0.443
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.726,
+    "position_dev_sd": 0.566
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.698,
+    "position_dev_sd": 0.148
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.538,
+    "position_dev_sd": 0.272
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.583,
+    "position_dev_sd": 0.503
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-26",
+    "torque_dev_sd": 0.625,
+    "position_dev_sd": 0.259
+   },
+   "grasp_and_lift": {
+    "steps": "26-40",
+    "torque_dev_sd": 0.924,
+    "position_dev_sd": 0.53
+   },
+   "transport_and_hold": {
+    "steps": "40-250",
+    "torque_dev_sd": null,
+    "position_dev_sd": null
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o09_env0": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 53.99
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 7.6681
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 8.0284
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 7.8756
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 7.9754
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 7.6422
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 7.5479
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 7.6459
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 28.3455
+   }
+  },
+  "best_existing_candidate": "fric_x0.3",
+  "best_residual_over_noise_floor": 474.2,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.599,
+    "position_dev_sd": 0.158
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.449,
+    "position_dev_sd": 0.163
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.542,
+    "position_dev_sd": 0.317
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.576,
+    "position_dev_sd": 0.186
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.372,
+    "position_dev_sd": 0.351
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.502,
+    "position_dev_sd": 0.175
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.631,
+    "position_dev_sd": 0.083
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.626,
+    "position_dev_sd": 0.31
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.582,
+    "position_dev_sd": 0.404
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-26",
+    "torque_dev_sd": 0.428,
+    "position_dev_sd": 0.17
+   },
+   "grasp_and_lift": {
+    "steps": "26-250",
+    "torque_dev_sd": 0.556,
+    "position_dev_sd": 0.247
+   },
+   "transport_and_hold": {
+    "steps": "250-250",
+    "torque_dev_sd": null,
+    "position_dev_sd": null
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o09_env1": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 66.96
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 15.4422
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 14.9211
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 13.8326
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 13.8189
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 14.2701
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 14.4686
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 14.3613
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 18.8564
+   }
+  },
+  "best_existing_candidate": "mass_x5",
+  "best_residual_over_noise_floor": 868.2,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.996,
+    "position_dev_sd": 0.24
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.651,
+    "position_dev_sd": 0.255
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 1.023,
+    "position_dev_sd": 0.44
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.91,
+    "position_dev_sd": 0.362
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.694,
+    "position_dev_sd": 0.476
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.727,
+    "position_dev_sd": 0.238
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.62,
+    "position_dev_sd": 0.113
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.476,
+    "position_dev_sd": 0.166
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.393,
+    "position_dev_sd": 0.308
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-25",
+    "torque_dev_sd": 0.616,
+    "position_dev_sd": 0.233
+   },
+   "grasp_and_lift": {
+    "steps": "25-250",
+    "torque_dev_sd": 0.984,
+    "position_dev_sd": 0.427
+   },
+   "transport_and_hold": {
+    "steps": "250-250",
+    "torque_dev_sd": null,
+    "position_dev_sd": null
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o09_env2": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 37.68
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 11.1892
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 8.556
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 11.1357
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 11.0455
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 7.8608
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 9.7103
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 9.5184
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 50.7763
+   }
+  },
+  "best_existing_candidate": "fric_x0.5",
+  "best_residual_over_noise_floor": 493.9,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.64,
+    "position_dev_sd": 0.18
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.335,
+    "position_dev_sd": 0.121
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.66,
+    "position_dev_sd": 0.316
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.682,
+    "position_dev_sd": 0.182
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.524,
+    "position_dev_sd": 0.334
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.618,
+    "position_dev_sd": 0.171
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.134,
+    "position_dev_sd": 0.063
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.353,
+    "position_dev_sd": 0.216
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.42,
+    "position_dev_sd": 0.216
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-27",
+    "torque_dev_sd": 0.368,
+    "position_dev_sd": 0.169
+   },
+   "grasp_and_lift": {
+    "steps": "27-43",
+    "torque_dev_sd": 0.744,
+    "position_dev_sd": 0.197
+   },
+   "transport_and_hold": {
+    "steps": "43-250",
+    "torque_dev_sd": 0.48,
+    "position_dev_sd": 0.204
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o09_env3": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 41.76
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 10.589
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 10.8041
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 10.7927
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 10.4214
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 10.5668
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 10.6104
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 10.7368
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 14.3387
+   }
+  },
+  "best_existing_candidate": "mass_x5",
+  "best_residual_over_noise_floor": 654.8,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.698,
+    "position_dev_sd": 0.192
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.576,
+    "position_dev_sd": 0.211
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.745,
+    "position_dev_sd": 0.377
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.702,
+    "position_dev_sd": 0.275
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.519,
+    "position_dev_sd": 0.474
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.682,
+    "position_dev_sd": 0.218
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.718,
+    "position_dev_sd": 0.119
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.709,
+    "position_dev_sd": 0.364
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.655,
+    "position_dev_sd": 0.347
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-28",
+    "torque_dev_sd": 0.642,
+    "position_dev_sd": 0.247
+   },
+   "grasp_and_lift": {
+    "steps": "28-250",
+    "torque_dev_sd": 0.67,
+    "position_dev_sd": 0.291
+   },
+   "transport_and_hold": {
+    "steps": "250-250",
+    "torque_dev_sd": null,
+    "position_dev_sd": null
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o09_env4": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 89.63
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 6.0131
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 5.8173
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 5.8895
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 5.8271
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 6.0043
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 6.009
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 6.0241
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 6.7013
+   }
+  },
+  "best_existing_candidate": "mass_x2",
+  "best_residual_over_noise_floor": 365.5,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.714,
+    "position_dev_sd": 0.183
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.195,
+    "position_dev_sd": 0.146
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.814,
+    "position_dev_sd": 0.318
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.11,
+    "position_dev_sd": 0.051
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.608,
+    "position_dev_sd": 0.299
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.663,
+    "position_dev_sd": 0.173
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.734,
+    "position_dev_sd": 0.085
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.073,
+    "position_dev_sd": 0.04
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.274,
+    "position_dev_sd": 0.134
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-27",
+    "torque_dev_sd": 0.309,
+    "position_dev_sd": 0.177
+   },
+   "grasp_and_lift": {
+    "steps": "27-250",
+    "torque_dev_sd": 0.484,
+    "position_dev_sd": 0.156
+   },
+   "transport_and_hold": {
+    "steps": "250-250",
+    "torque_dev_sd": null,
+    "position_dev_sd": null
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o09_env5": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 22.18
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 15.8644
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 15.749
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 12.9826
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 15.8239
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 15.8929
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 15.9264
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 15.8921
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 61.5216
+   }
+  },
+  "best_existing_candidate": "mass_x3",
+  "best_residual_over_noise_floor": 815.7,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.917,
+    "position_dev_sd": 0.287
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.664,
+    "position_dev_sd": 0.22
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.94,
+    "position_dev_sd": 0.425
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.791,
+    "position_dev_sd": 0.249
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.698,
+    "position_dev_sd": 0.495
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.837,
+    "position_dev_sd": 0.214
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.39,
+    "position_dev_sd": 0.084
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.569,
+    "position_dev_sd": 0.432
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.62,
+    "position_dev_sd": 0.454
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-27",
+    "torque_dev_sd": 0.624,
+    "position_dev_sd": 0.237
+   },
+   "grasp_and_lift": {
+    "steps": "27-41",
+    "torque_dev_sd": 0.842,
+    "position_dev_sd": 0.322
+   },
+   "transport_and_hold": {
+    "steps": "41-250",
+    "torque_dev_sd": 0.717,
+    "position_dev_sd": 0.328
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o09_env6": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 42.89
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 7.4391
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 7.5654
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 7.3196
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 7.4863
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 7.2073
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 7.3936
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 7.6933
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 10.6473
+   }
+  },
+  "best_existing_candidate": "fric_x0.5",
+  "best_residual_over_noise_floor": 452.8,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.494,
+    "position_dev_sd": 0.159
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.497,
+    "position_dev_sd": 0.152
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.481,
+    "position_dev_sd": 0.281
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.678,
+    "position_dev_sd": 0.183
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.422,
+    "position_dev_sd": 0.33
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.599,
+    "position_dev_sd": 0.164
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.63,
+    "position_dev_sd": 0.09
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.54,
+    "position_dev_sd": 0.297
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.533,
+    "position_dev_sd": 0.328
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-27",
+    "torque_dev_sd": 0.487,
+    "position_dev_sd": 0.156
+   },
+   "grasp_and_lift": {
+    "steps": "27-250",
+    "torque_dev_sd": 0.548,
+    "position_dev_sd": 0.228
+   },
+   "transport_and_hold": {
+    "steps": "250-250",
+    "torque_dev_sd": null,
+    "position_dev_sd": null
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ },
+ "o09_env7": {
+  "task_outcome": {
+   "success": false,
+   "final_cube_to_goal_cm": 63.34
+  },
+  "noise_floor_residual": 0.0159,
+  "existing_candidates": {
+   "nominal": {
+    "change": "no change",
+    "residual": 11.0066
+   },
+   "mass_x2": {
+    "change": "cube mass x2",
+    "residual": 10.4379
+   },
+   "mass_x3": {
+    "change": "cube mass x3",
+    "residual": 10.4567
+   },
+   "mass_x5": {
+    "change": "cube mass x5",
+    "residual": 10.4046
+   },
+   "fric_x0.5": {
+    "change": "friction x0.5",
+    "residual": 10.5896
+   },
+   "fric_x0.3": {
+    "change": "friction x0.3",
+    "residual": 10.3042
+   },
+   "fric_x0.2": {
+    "change": "friction x0.2",
+    "residual": 10.4362
+   },
+   "numerics": {
+    "change": "actuator_model explicit_all (IdealPD torques on all joints)",
+    "residual": 13.0682
+   }
+  },
+  "best_existing_candidate": "fric_x0.3",
+  "best_residual_over_noise_floor": 647.4,
+  "deviation_from_best_candidate_by_joint": {
+   "panda_joint1": {
+    "torque_dev_sd": 0.688,
+    "position_dev_sd": 0.231
+   },
+   "panda_joint2": {
+    "torque_dev_sd": 0.571,
+    "position_dev_sd": 0.267
+   },
+   "panda_joint3": {
+    "torque_dev_sd": 0.682,
+    "position_dev_sd": 0.369
+   },
+   "panda_joint4": {
+    "torque_dev_sd": 0.808,
+    "position_dev_sd": 0.287
+   },
+   "panda_joint5": {
+    "torque_dev_sd": 0.636,
+    "position_dev_sd": 0.444
+   },
+   "panda_joint6": {
+    "torque_dev_sd": 0.595,
+    "position_dev_sd": 0.232
+   },
+   "panda_joint7": {
+    "torque_dev_sd": 0.643,
+    "position_dev_sd": 0.122
+   },
+   "panda_finger_joint1": {
+    "torque_dev_sd": 0.64,
+    "position_dev_sd": 0.31
+   },
+   "panda_finger_joint2": {
+    "torque_dev_sd": 0.506,
+    "position_dev_sd": 0.336
+   }
+  },
+  "deviation_from_best_candidate_by_phase": {
+   "approach": {
+    "steps": "0-29",
+    "torque_dev_sd": 0.655,
+    "position_dev_sd": 0.241
+   },
+   "grasp_and_lift": {
+    "steps": "29-213",
+    "torque_dev_sd": 0.638,
+    "position_dev_sd": 0.298
+   },
+   "transport_and_hold": {
+    "steps": "213-250",
+    "torque_dev_sd": null,
+    "position_dev_sd": null
+   }
+  },
+  "simulator_configuration": {
+   "engine": "Isaac Lab 2.0.2 / Isaac Sim 4.5, PhysX GPU pipeline",
+   "physics_dt_s": 0.01,
+   "decimation": 2,
+   "control_rate_hz": 50,
+   "episode_length_steps": 250,
+   "robot": "Franka Panda, articulation solver position iterations 8, velocity iterations 0, self-collisions on",
+   "actuators": "implicit PhysX PD drives: joints 1-4 kp 80 kd 4 effort 87 N\u00b7m; joints 5-7 kp 80 kd 4 effort 12 N\u00b7m; fingers kp 2000 kd 100 force 200 N; arm actions are joint-position targets (scale 0.5), gripper binary",
+   "cube": "DexCube scaled 0.8 (~5 cm), rigid body solver position iterations 16, velocity iterations 1, max depenetration velocity 5 m/s",
+   "contact": "PhysX defaults for contact/rest offsets; bounce threshold velocity 0.01 m/s; friction correlation distance 0.00625 m",
+   "materials": "cube and finger pad friction from the USD assets (nominal = multiplier 1)"
+  }
+ }
+}

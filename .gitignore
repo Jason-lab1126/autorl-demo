@@ -38,3 +38,6 @@ results/attr/v3/replay/
 results/attr/v3/replay_llm/
 results/attr/v3/replay_theta/
 results/attr/v3/replay_llm6/
+.venv-llm/
+results/attr/v3/replay_llm7/
+results/attr/v3/replay_rand7/
