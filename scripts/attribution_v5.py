@@ -264,7 +264,21 @@ def run_jobs(jobs, name):
     cmd = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "attribute.py"), "--phase", "run",
            "--jobs_file", path, "--out_dir", args.dir, "--job_log_dir", "logs/attr_v5", "--workers", str(args5.workers),
            "--headless", "--device", "cuda:0"]
-    subprocess.run(cmd, check=True)
+    gpus = [g for g in str(getattr(args5, "gpus", "") or "").split(",") if g]
+    if len(gpus) <= 1:
+        env = dict(os.environ, CUDA_VISIBLE_DEVICES=gpus[0]) if gpus else None
+        subprocess.run(cmd, check=True, env=env)
+        return
+    # one runner per GPU, each on its own share of the jobs (interleaved so both get a mix of logs)
+    procs = []
+    for i, g in enumerate(gpus):
+        part = path.replace(".json", f"_gpu{g}.json")
+        with open(part, "w") as f:
+            json.dump(jobs[i :: len(gpus)], f, indent=1)
+        procs.append(subprocess.Popen([*cmd[:5], part, *cmd[6:]], env=dict(os.environ, CUDA_VISIBLE_DEVICES=g)))
+    codes = [p.wait() for p in procs]
+    if any(codes):
+        raise subprocess.CalledProcessError(max(codes), cmd)
 
 
 def replay_job(bid, key, cfg):

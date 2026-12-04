@@ -37,12 +37,25 @@ STATE_KEYS = ["joint_pos", "joint_vel", "applied_torque", "computed_torque", "ta
 ARM_JOINTS = 7
 
 
+def _scaled(value, scale: float):
+    """An actuator cfg value (a number or a {joint regex: number} dict) times ``scale``."""
+    if isinstance(value, dict):
+        return {k: v * scale for k, v in value.items()}
+    return value * scale
+
+
 class LiftSim:
     def __init__(self, task: str, num_envs: int, device: str, agent_cfg, seed: int = 0,
                  explicit_actuators: bool | list[str] = False, enhanced_determinism: bool = False,
                  preroll_steps: int = 0, q_bias: float = 0.0, action_delay: list[int] | None = None,
                  gripper_effort_scale: float = 1.0, substep_scale: int = 1, solver_iter_scale: float = 1.0,
-                 robot_solver_iters: int | None = None, cube_solver_iters: int | None = None):
+                 robot_solver_iters: int | None = None, cube_solver_iters: int | None = None,
+                 robot_velocity_iters: int | None = None, cube_velocity_iters: int | None = None,
+                 solver_type: int | None = None, bounce_threshold_velocity: float | None = None,
+                 friction_correlation_distance: float | None = None, cube_max_depenetration_velocity: float | None = None,
+                 arm_stiffness_scale: float = 1.0, arm_damping_scale: float = 1.0, arm_effort_scale: float = 1.0,
+                 finger_stiffness_scale: float = 1.0, cube_size_scale: float = 1.0, replay_action_delay: int = 0,
+                 restitution: float | None = None):
         """Injected faults (all off by default):
         explicit_actuators   True for all actuator groups, or a list of groups, as explicit IdealPD
         q_bias               constant offset [rad] on the measured arm joint positions: seen by the policy and
@@ -53,6 +66,17 @@ class LiftSim:
         substep_scale        physics steps per control step x this (physics dt / this, same control rate)
         solver_iter_scale    multiplier on the robot's and the cube's solver position iteration counts
         robot_solver_iters / cube_solver_iters   absolute solver position iteration counts (override the scale)
+        Extra knobs of the 20-knob proposer set (all default to the nominal configuration):
+        robot_velocity_iters / cube_velocity_iters   absolute solver velocity iteration counts
+        solver_type          PhysX solver: 0 = PGS, 1 = TGS (nominal)
+        bounce_threshold_velocity, friction_correlation_distance   PhysX scene parameters [m/s], [m]
+        cube_max_depenetration_velocity   the cube's max depenetration velocity [m/s]
+        arm_stiffness_scale / arm_damping_scale / arm_effort_scale   multipliers on the arm actuator groups'
+                             stiffness, damping and effort limit; finger_stiffness_scale on the finger drives' stiffness
+        cube_size_scale      multiplier on the cube's spawn scale (geometry; the mass follows the asset's mass definition)
+        restitution          coefficient of restitution of the cube and the finger pads (nominal: the assets' 0)
+        replay_action_delay  open-loop replays only: the robot executes the recorded command from this many control
+                             steps earlier (zero action before that)
         """
         env_cfg = parse_env_cfg(task, device=device, num_envs=num_envs)
         env_cfg.seed = seed
@@ -73,6 +97,35 @@ class LiftSim:
         if gripper_effort_scale != 1.0:
             hand = env_cfg.scene.robot.actuators["panda_hand"]
             env_cfg.scene.robot.actuators["panda_hand"] = hand.replace(effort_limit=hand.effort_limit * gripper_effort_scale)
+        if robot_velocity_iters is not None:
+            env_cfg.scene.robot.spawn.articulation_props.solver_velocity_iteration_count = int(robot_velocity_iters)
+        if cube_velocity_iters is not None:
+            env_cfg.scene.object.spawn.rigid_props.solver_velocity_iteration_count = int(cube_velocity_iters)
+        if solver_type is not None:
+            env_cfg.sim.physx.solver_type = int(solver_type)
+        if bounce_threshold_velocity is not None:
+            env_cfg.sim.physx.bounce_threshold_velocity = float(bounce_threshold_velocity)
+        if friction_correlation_distance is not None:
+            env_cfg.sim.physx.friction_correlation_distance = float(friction_correlation_distance)
+        if cube_max_depenetration_velocity is not None:
+            env_cfg.scene.object.spawn.rigid_props.max_depenetration_velocity = float(cube_max_depenetration_velocity)
+        acts = env_cfg.scene.robot.actuators
+        for group in ("panda_shoulder", "panda_forearm"):
+            changes = {}
+            if arm_stiffness_scale != 1.0:
+                changes["stiffness"] = _scaled(acts[group].stiffness, arm_stiffness_scale)
+            if arm_damping_scale != 1.0:
+                changes["damping"] = _scaled(acts[group].damping, arm_damping_scale)
+            if arm_effort_scale != 1.0:
+                changes["effort_limit"] = _scaled(acts[group].effort_limit, arm_effort_scale)
+            if changes:
+                acts[group] = acts[group].replace(**changes)
+        if finger_stiffness_scale != 1.0:
+            acts["panda_hand"] = acts["panda_hand"].replace(stiffness=_scaled(acts["panda_hand"].stiffness, finger_stiffness_scale))
+        if cube_size_scale != 1.0:
+            env_cfg.scene.object.spawn.scale = tuple(float(x) * cube_size_scale for x in env_cfg.scene.object.spawn.scale)
+        self.replay_action_delay = int(replay_action_delay)
+        self.restitution = restitution
         env_cfg.sim.physx.enable_enhanced_determinism = enhanced_determinism
         self.explicit_actuators = explicit_actuators
         self.enhanced_determinism = enhanced_determinism
@@ -140,9 +193,13 @@ class LiftSim:
         cube_view.set_inertias(self.default_inertias * mass_scale, ids)
         materials = self.default_materials.clone()
         materials[..., :2] *= friction_scale
+        if self.restitution is not None:
+            materials[..., 2] = self.restitution
         cube_view.set_material_properties(materials, ids)
         robot_materials = self.default_robot_materials.clone()
         robot_materials[:, self.finger_shape_ids, :2] *= friction_scale
+        if self.restitution is not None:
+            robot_materials[:, self.finger_shape_ids, 2] = self.restitution
         self.robot.root_physx_view.set_material_properties(robot_materials, ids)
 
     # rollouts
@@ -225,6 +282,9 @@ class LiftSim:
             else:
                 actions = actions_in[t]
             executed = actions
+            if replay is not None and self.replay_action_delay > 0:
+                d = self.replay_action_delay
+                executed = actions_in[t - d] if t >= d else torch.zeros_like(actions)
             if replay is None and max_delay > 0:
                 commands.append(actions.clone())
                 history = torch.stack([torch.zeros_like(actions)] * max_delay + commands)  # index max_delay + t is now

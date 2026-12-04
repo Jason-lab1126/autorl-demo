@@ -33,6 +33,7 @@ from attr_common import CANDIDATES, CLASSES  # noqa: E402
 parser = argparse.ArgumentParser(description="Attribution v7.")
 parser.add_argument("--phase", required=True, choices=["summaries", "replay", "report"])
 parser.add_argument("--workers", type=int, default=6)
+parser.add_argument("--gpus", default="", help="Comma-separated GPU indices for the replays, one runner per GPU.")
 args7, _ = parser.parse_known_args()
 args = ev.args
 LVL, MAIN, OUT = v6.LVL, v6.MAIN, v6.OUT
@@ -139,6 +140,7 @@ def main():
                                              "log_path": os.path.join(args.dir, "logs", f"{bid}.npz"),
                                              "out": os.path.join(DIRS[name], f"{bid}__{ck}.npz")}
         v5.args5.workers = args7.workers
+        v5.args5.gpus = args7.gpus
         print(f"[v7] {len(jobs)} replay jobs")
         v5.run_jobs(list(jobs.values()), "v7")
         return

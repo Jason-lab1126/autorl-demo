@@ -77,9 +77,12 @@ Nothing: the v7 pipeline finished and its results are committed.
 
 ## TODO
 
-- [ ] Read the v7 results (LLM vs random search, paired + Holm).
-- [ ] Iterative LLM proposer: propose -> replay -> feed residuals back -> propose again.
-- [ ] Extend the knob set to ~20 (contact offsets, restitution, damping, armature, joint friction, delays, ...).
+- [x] Read the v7 results (LLM vs random search, paired + Holm).
+- [ ] Iterative LLM proposer (propose -> replay -> feed residuals back -> propose again) and the 20-knob set: **code
+  written, not run** (`scripts/llm_iterative.py`, `llm_knobs.py`, `llm_round_batch.py`, `attr_v8_pipeline.sh`). Arms with
+  the same 15-replay budget: iter7, single20, iter20, random20 (+ v7 single-shot / random as reference). API estimate
+  ~$19 (Batch). Smoke test: all 13 new knobs change the replay (bounce threshold was a no-op at restitution 0 and was
+  replaced by contact restitution); note `cube_max_depenetration_velocity` 0.5 alone fits a mass+friction log to 0.09x.
 - [ ] Port the attribution pipeline to Factory peg insertion (pretrained checkpoint already runs).
 - [ ] Repair experiments: apply the attributed fix and measure the policy's recovery.
 - [ ] Cross-simulator or real-robot validation (e.g. MuJoCo as "real", or hardware logs).

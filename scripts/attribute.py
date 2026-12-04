@@ -81,6 +81,7 @@ parser.add_argument("--task", type=str, default="Isaac-Lift-Cube-Franka-Play-v0"
 parser.add_argument("--num_envs", type=int, default=8)
 parser.add_argument("--out_dir", type=str, default="results/attr/v2")
 parser.add_argument("--job_log_dir", type=str, default="logs/attr_v2")
+parser.add_argument("--job_timeout", type=float, default=900, help="Seconds before a single-rollout job is killed.")
 cli_args.add_rsl_rl_args(parser)
 AppLauncher.add_app_launcher_args(parser)
 args_cli = parser.parse_args()
@@ -200,11 +201,17 @@ def run_stages(stages):
     def launch(spec):
         name = os.path.basename(spec["out"])[: -len(".npz")]
         with open(os.path.join(args_cli.job_log_dir, f"{name}.log"), "w") as log_file:
-            proc = subprocess.run(
-                [sys.executable, os.path.abspath(__file__), "--phase", "job", "--job", json.dumps(spec)] + forward,
-                stdout=log_file, stderr=subprocess.STDOUT,
-            )
-        return name, proc.returncode == 0 and os.path.isfile(spec["out"])
+            try:
+                proc = subprocess.run(
+                    [sys.executable, os.path.abspath(__file__), "--phase", "job", "--job", json.dumps(spec)] + forward,
+                    stdout=log_file, stderr=subprocess.STDOUT, timeout=args_cli.job_timeout,
+                )
+                code = proc.returncode
+            except subprocess.TimeoutExpired:
+                # Isaac Sim occasionally hangs at shutdown after the output is written; subprocess.run kills it
+                code = 0 if os.path.isfile(spec["out"]) else -1
+                log_file.write(f"\n[attribute] job killed after {args_cli.job_timeout}s timeout\n")
+        return name, code == 0 and os.path.isfile(spec["out"])
 
     for stage, jobs in stages:
         for job in jobs:
