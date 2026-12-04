@@ -24,13 +24,34 @@ joint-position / torque residuals. Reports are in `results/attr/attribution*.md`
   LLM proposer pilot via Claude Code CLI ($15.02): naive prompt 0/54 samples lower solver iterations (2/24 solver logs
   correct); a counterfactual prompt reached 18/24 but leaked the direction in its wording (~100% of samples on every log).
   First report with paired bootstrap + Holm.
-- **v7** (`attribution_v7.md`, in progress): neutral prompt (no directional examples), Messages Batches API,
+- **v7** (`attribution_v7.md`): neutral prompt (no directional examples), Messages Batches API,
   claude-sonnet-5-5, 156 requests, $2.96 incl. one test call. Mis-proposal rate on the 34 non-solver logs 0/102 samples,
   but also 0/54 on the solver logs: single-shot proposals always raise solver iterations. Random-search control with the
-  same replay budget (15 replays per log). Results below once the replays have run.
+  same replay budget (15 replays per log). Results below.
 
 <!-- v7-results-start -->
-_v7 replays pending (waiting for GPU memory); this block is filled in automatically when `attr_v7` finishes._
+### v7 results (filled in automatically from `attribution_v7.md`)
+
+| method | correct / 52 flagged | nu_solver correct / 24 | solver logs with a lowering proposal | mis-proposal rate (non-solver) | median log(best residual / floor) | replays missing |
+|---|---|---|---|---|---|---|
+| LLM (neutral, API batch) | 15 / 52 | 2 / 24 | 0 / 18 | 0% | 5.85 | 0 |
+| random search | 14 / 52 | 5 / 24 | 18 / 18 | 78% | 5.80 | 0 |
+| LLM (naive, v6 CLI) | 13 / 52 | 2 / 24 | 0 / 18 | 1% | 5.43 | 0 |
+| LLM (counterfactual, leaking, v6 CLI) | 26 / 52 | 18 / 24 | 18 / 18 | 100% | 5.82 | 0 |
+| no proposals (v5 + H_other) | 24 / 52 | 0 / 24 | - | - | 5.86 | - |
+| oracle (true solver configuration inserted, v5) | - | 24 / 24 | - | - | - | - |
+| setting | LLM (neutral, API batch) | random search | LLM (naive, v6 CLI) | LLM (counterfactual, leaking, v6 CLI) |
+
+Paired comparisons involving random search (Holm over the whole report):
+
+| comparison (A - B) | metric | logs (batches) | difference | 95% interval | p | Holm p | significant |
+|---|---|---|---|---|---|---|---|
+| LLM (neutral) vs random search | correct on the 52 flagged logs | 52 (14) | +0.019 | [-0.114, +0.177] | 0.9595 | 1.0000 | no |
+| LLM (neutral) vs random search | H_nu on the 24 nu_solver logs | 24 (3) | -0.125 | [-0.125, -0.125] | 0.0002 | 0.0022 | yes |
+| LLM (neutral) vs random search | log(best residual / floor), lower is better | 52 (14) | +0.261 | [+0.039, +0.590] | 0.0122 | 0.0610 | no |
+| LLM (neutral) vs random search | mis-proposal rate on the 34 non-solver logs | 34 (11) | -0.784 | [-0.872, -0.739] | 0.0002 | 0.0022 | yes |
+
+See `results/attr/attribution_v7.md` for per-setting results, theta estimates and all comparisons.
 <!-- v7-results-end -->
 
 ## Established findings
@@ -52,12 +73,7 @@ _v7 replays pending (waiting for GPU memory); this block is filled in automatica
 
 ## Running now
 
-- tmux `attr_v7` (`scripts/attr_v7_pipeline.sh`, log `logs/attr_v7.log`): the batch is done; it waits until a GPU has
-  >= 10 GB free (both are held by another user's jobs; never stop those), then replays the LLM and random-search
-  candidates (~1000 single-rollout jobs, ~30-40 min on one GPU) and writes `results/attr/attribution_v7.md` and
-  `results/attr/v7_random_proposals.json`.
-- tmux `attr_v7_post` (`scripts/progress_update_v7.py`): waits for `attr_v7` to finish, fills the v7 block above from
-  `attribution_v7.md`, then commits and pushes the v7 results to `origin attribution` (after checking for API keys).
+Nothing: the v7 pipeline finished and its results are committed.
 
 ## TODO
 
