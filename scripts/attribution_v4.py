@@ -83,11 +83,17 @@ def log_features(log: dict, noisy: dict, e: int, failed: bool) -> dict[str, np.n
     return {"hand": hand, "all": np.concatenate([stats, traj])}
 
 
+EXTRA_LABELS: list[str] = []  # label files of extra batches, merged into labels.json by build()
+
+
 def build(noise_model: str) -> list[dict]:
     """Per-episode residuals (noise-aware normalisation), deviations, log-only features, at every level."""
     q_std, tau_std, tj = NOISE_MODELS[noise_model]
     with open(os.path.join(args.dir, "labels.json")) as f:
         labels = json.load(f)
+    for path in EXTRA_LABELS:  # extra batches (e.g. v7b's added solver seeds); empty by default
+        with open(path) as f:
+            labels.update(json.load(f))
     refs = [load(f"logs/ref_s{s}.npz") for s in args.seeds]
     pooled = {k: np.concatenate([r[k] for r in refs], axis=1) for k in ("joint_pos", "alive") + TORQUE_KEYS}
     sds = {sig: joint_sd(pooled, key or "applied_torque") for sig, key in SIGNALS.items()}
@@ -143,7 +149,7 @@ def build(noise_model: str) -> list[dict]:
         for e in range(log["alive"].shape[1]):
             failed = not bool(log["success"][e])
             ep = {
-                "batch": bid, "suite": {"b": "test", "t": "train", "o": "other", "g": "gen"}[bid[0]], "env": e,
+                "batch": bid, "suite": {"b": "test", "t": "train", "o": "other", "g": "gen", "s": "gen"}[bid[0]], "env": e,
                 "seed": lab["seed"], "setting": lab["setting"], "true": lab["true_class"], "failed": failed,
                 "final_dist_cm": float(log["final_dist"][e] * 100), "clean_nominal": float(clean_nom[e]), "levels": {},
             }

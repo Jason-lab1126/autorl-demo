@@ -262,20 +262,26 @@ def run_jobs(jobs, name):
     with open(path, "w") as f:
         json.dump(jobs, f, indent=1)
     cmd = [sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "attribute.py"), "--phase", "run",
-           "--jobs_file", path, "--out_dir", args.dir, "--job_log_dir", "logs/attr_v5", "--workers", str(args5.workers),
+           "--jobs_file", path, "--out_dir", args.dir, "--job_log_dir", "logs/attr_v5", "--workers", str(args5.workers).split(",")[0],
            "--headless", "--device", "cuda:0"]
     gpus = [g for g in str(getattr(args5, "gpus", "") or "").split(",") if g]
     if len(gpus) <= 1:
         env = dict(os.environ, CUDA_VISIBLE_DEVICES=gpus[0]) if gpus else None
         subprocess.run(cmd, check=True, env=env)
         return
-    # one runner per GPU, each on its own share of the jobs (interleaved so both get a mix of logs)
+    # one runner per GPU, each on its own share of the jobs (interleaved so both get a mix of logs). Workers may be
+    # given per GPU ("9,4"); the jobs are then split in proportion.
+    workers = [int(w) for w in str(args5.workers).split(",")]
+    workers = workers if len(workers) == len(gpus) else [workers[0]] * len(gpus)
+    owner = [i for i, w in enumerate(workers) for _ in range(w)]
     procs = []
     for i, g in enumerate(gpus):
         part = path.replace(".json", f"_gpu{g}.json")
         with open(part, "w") as f:
-            json.dump(jobs[i :: len(gpus)], f, indent=1)
-        procs.append(subprocess.Popen([*cmd[:5], part, *cmd[6:]], env=dict(os.environ, CUDA_VISIBLE_DEVICES=g)))
+            json.dump([j for n, j in enumerate(jobs) if owner[n % len(owner)] == i], f, indent=1)
+        c = [*cmd[:5], part, *cmd[6:]]
+        c[c.index("--workers") + 1] = str(workers[i])
+        procs.append(subprocess.Popen(c, env=dict(os.environ, CUDA_VISIBLE_DEVICES=g)))
     codes = [p.wait() for p in procs]
     if any(codes):
         raise subprocess.CalledProcessError(max(codes), cmd)

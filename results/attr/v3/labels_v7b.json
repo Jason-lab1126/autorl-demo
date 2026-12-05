@@ -1,0 +1,17 @@
+{
+ "s00": {
+  "setting": "nu_solver_iters_x0.25",
+  "seed": 6,
+  "true_class": "H_nu"
+ },
+ "s01": {
+  "setting": "nu_solver_iters_x0.25",
+  "seed": 7,
+  "true_class": "H_nu"
+ },
+ "s02": {
+  "setting": "nu_solver_iters_x0.25",
+  "seed": 8,
+  "true_class": "H_nu"
+ }
+}

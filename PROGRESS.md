@@ -29,6 +29,14 @@ joint-position / torque residuals. Reports are in `results/attr/attribution*.md`
   but also 0/54 on the solver logs: single-shot proposals always raise solver iterations. Random-search control with the
   same replay budget (15 replays per log). Results below.
 
+- **v7b** (`attribution_v7b.md`, no API calls): (a) complexity penalty lam*k*0.5 log n_eff + mu*s*log N, strength fitted
+  on 144 training logs only; (b) held-out validation (a proposal must beat the best preset on >50% of the other episodes of
+  its setting); (c) solver setting extended to 6 batches (48 episodes, seeds 6-8 added). 3486 extra replays.
+  With (a)+(b): action-delay -> H_other LLM 24/24 (v7 rule 12), random 19/24 (v7 rule 9); both gains Holm-significant.
+  But only 4 of 549 LLM proposals survive (b), so LLM (a)+(b) is identical to no proposals (25/52). Random search: 50 of
+  780 survive, 26/52, and its validated pool reaches H_nu on 37/48 solver logs (LLM 0/48, Holm p 0.003); overall accuracy
+  LLM vs random vs none not significant.
+
 <!-- v7-results-start -->
 ### v7 results (filled in automatically from `attribution_v7.md`)
 
@@ -68,12 +76,17 @@ See `results/attr/attribution_v7.md` for per-setting results, theta estimates an
 - **Friction is not identifiable without slip.** While the cube does not slip, residuals are flat in friction; x0.25 has
   only 55% interval coverage (v5).
 - **Theta estimates: use v4's per-axis fit.** v5's posterior median and v6's off-axis quadratic are not better (v6, paired).
+- **Proposals overfit without held-out validation.** Each log's own best-fitting proposal pulls out-of-hypothesis logs
+  (action delay) into H_nu / H_theta-gripper; requiring the config to reduce residuals on other episodes of the same setting
+  restores H_other (v7b). The penalty alone helps less (fitted lam sits on a plateau from 4 to 64).
+- **Validated random search finds the solver fault; single-shot LLM does not.** Lower solver iterations generalise across
+  episodes, so random proposals that hit them survive validation; the LLM never proposes that direction (v7, v7b).
 - **Single-shot LLM proposals follow the prior, not the evidence.** Without a directional hint, the proposer always asks for
   a more accurate simulator (more solver iterations); with a hint it applies the hint to every log (v6, v7).
 
 ## Running now
 
-Nothing: the v7 pipeline finished and its results are committed.
+Nothing: v7b finished and is committed. v8 waits for a decision.
 
 ## TODO
 
@@ -83,6 +96,8 @@ Nothing: the v7 pipeline finished and its results are committed.
   the same 15-replay budget: iter7, single20, iter20, random20 (+ v7 single-shot / random as reference). API estimate
   ~$19 (Batch). Smoke test: all 13 new knobs change the replay (bounce threshold was a no-op at restitution 0 and was
   replaced by contact restitution); note `cube_max_depenetration_velocity` 0.5 alone fits a mass+friction log to 0.09x.
+- [x] v7b: complexity penalty + held-out validation + 6 solver batches (no API).
+- [ ] Decide on v8 in light of v7b: score every arm with (a)+(b); action-delay setting still has only 3 batches.
 - [ ] Port the attribution pipeline to Factory peg insertion (pretrained checkpoint already runs).
 - [ ] Repair experiments: apply the attributed fix and measure the policy's recovery.
 - [ ] Cross-simulator or real-robot validation (e.g. MuJoCo as "real", or hardware logs).
@@ -92,7 +107,7 @@ Nothing: the v7 pipeline finished and its results are committed.
 
 - `source env.sh` (Isaac Lab env `WL`, `DEMO_GPU` selects the GPU). Check GPU memory with `nvidia-smi` first; other users
   share both GPUs.
-- tmux: `tmux ls`; `tmux attach -t attr_v7` (pipeline), `attr_v7_post` (auto update). Logs in `logs/attr_v7*.log`.
+- tmux: `tmux ls`; `tmux attach -t attr_v7` (pipeline), `attr_v7_post` (auto update), `attr_v7b` (v7b replays; `scripts/attr_v7b_pipeline.sh` re-picks GPUs every 300 jobs). Logs in `logs/attr_v7*.log`.
 - LLM calls run in the separate venv `.venv-llm` (anthropic SDK 2.x, not installed in `WL`):
   `env -u PYTHONPATH .venv-llm/bin/python scripts/llm_batch.py --phase test|submit|collect`.
 - API key: `~/.config/anthropic_key` (mode 600), read only by `scripts/llm_batch.py` at run time. Never commit it.
