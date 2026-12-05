@@ -149,7 +149,7 @@ def build(noise_model: str) -> list[dict]:
         for e in range(log["alive"].shape[1]):
             failed = not bool(log["success"][e])
             ep = {
-                "batch": bid, "suite": {"b": "test", "t": "train", "o": "other", "g": "gen", "s": "gen"}[bid[0]], "env": e,
+                "batch": bid, "suite": {"b": "test", "t": "train", "o": "other", "g": "gen", "s": "gen", "d": "other", "k": "calib"}[bid[0]], "env": e,
                 "seed": lab["seed"], "setting": lab["setting"], "true": lab["true_class"], "failed": failed,
                 "final_dist_cm": float(log["final_dist"][e] * 100), "clean_nominal": float(clean_nom[e]), "levels": {},
             }

@@ -1,6 +1,6 @@
 # Sim-to-real failure attribution: progress (branch `attribution`)
 
-Last updated 2026-12-03. Task: Franka lift-cube in Isaac Lab 2.0.2 (PhysX, implicit actuators), PPO policy
+Last updated 2026-12-04. Task: Franka lift-cube in Isaac Lab 2.0.2 (PhysX, implicit actuators), PPO policy
 `logs/rsl_rl/franka_lift/2026-10-13_15-19-32_ppo_baseline/model_1499.pt`. "Real" logs are closed-loop rollouts with a
 hidden fault; attribution replays each log's actions open loop under candidate simulator changes and scores the
 joint-position / torque residuals. Reports are in `results/attr/attribution*.md`.
@@ -86,15 +86,37 @@ See `results/attr/attribution_v7.md` for per-setting results, theta estimates an
 
 ## Running now
 
-Nothing: v7b finished and is committed. v8 waits for a decision.
+- tmux `attr_v8_data`: `bash scripts/attr_v8_pipeline.sh data` (GPU only, **no API calls**), started 2026-12-04 17:58,
+  waiting for GPU memory. Records d00-d02 (action delay, seeds 6-8) and k00-k08 (gripper calibration), their preset
+  replays and the gripper grid, then summaries + the API estimate. Stop with `tmux kill-session -t attr_v8_data`.
+- The v8 `run` stage (API) is **not started**: waits for the user to check the account balance.
+
+## API spend so far (from the per-request records)
+
+| what | backend | requests | cost |
+|---|---|---|---|
+| v6 pilot, naive prompt (`v6_llm_raw.jsonl`) | Claude Code CLI | 191 | $2.89 |
+| v6 pilot, counterfactual prompt (`v6_llm_raw_counterfactual.jsonl`) | Claude Code CLI | 810 | $12.13 |
+| v7 batch (`v7_llm_raw.jsonl`) | Messages Batches API | 156 | $2.92 |
+| v7 test call | Messages API (standard) | 1 | $0.04 |
+| **total** | | | **$17.97** (API key only: $2.95) |
+
+v8 estimate (`--phase estimate`, Sonnet 5.5 $2 / $10 per Mtok, Batch 50%; 73 flagged logs today, ~97 once the 3
+action-delay batches exist, all 24 existing action-delay logs are flagged): iter7 ~$5.85, single7 ~$5.43, + 2 test calls
+$0.08 -> **7-knob `run` stage ~$11.4**. The 20-knob arms (after the 7-knob report): iter20 ~$14.70, single20 ~$14.28,
++ $0.20 tests -> ~$29.2. All four arms ~$40.5. Random search and validation are replays only (no API).
 
 ## TODO
 
 - [x] Read the v7 results (LLM vs random search, paired + Holm).
 - [ ] Iterative LLM proposer (propose -> replay -> feed residuals back -> propose again) and the 20-knob set: **code
-  written, not run** (`scripts/llm_iterative.py`, `llm_knobs.py`, `llm_round_batch.py`, `attr_v8_pipeline.sh`). Arms with
-  the same 15-replay budget: iter7, single20, iter20, random20 (+ v7 single-shot / random as reference). API estimate
-  ~$19 (Batch). Smoke test: all 13 new knobs change the replay (bounce threshold was a no-op at restitution 0 and was
+  written, not run** (`scripts/llm_iterative.py`, `llm_knobs.py`, `llm_round_batch.py`, `attr_v8_pipeline.sh`). 2026-12-04
+  revision: 7-knob arms first (iter7 = 3 rounds x 1 request, single7 = 1 round x 3 requests, random7; 15 replays per
+  log), scored with v7b's (a)+(b); +3 action-delay batches d00-d02 (seeds 6-8, so delay and solver both have 6); 9
+  gripper calibration batches k00-k08 (gripper_effort_scale 0.6 / 0.35 / 0.15, seeds 3-5, never scored) that set the
+  H_other threshold of H_theta-gripper (95th percentile over calibration logs, grid 0.7 / 0.45 / 0.2); pipeline split into
+  `data` (GPU) and `run` (API) stages, GPU picker leaves 8 GB for other users. 20-knob arms only after the 7-knob
+  report. API estimate: see "API spend so far". Smoke test: all 13 new knobs change the replay (bounce threshold was a no-op at restitution 0 and was
   replaced by contact restitution); note `cube_max_depenetration_velocity` 0.5 alone fits a mass+friction log to 0.09x.
 - [x] v7b: complexity penalty + held-out validation + 6 solver batches (no API).
 - [ ] Decide on v8 in light of v7b: score every arm with (a)+(b); action-delay setting still has only 3 batches.

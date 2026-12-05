@@ -61,7 +61,13 @@ GEN_SETTINGS = {
     # compound physics fault, baseline policy
     "compound_mass2.5_fric0.4": ("mass_friction", (2.5, 0.4), "implicit", 1499, "H_theta-mass+friction"),
 }
-ALL_SETTINGS = {**REAL_SETTINGS, **TRAIN_SETTINGS, **OTHER_SETTINGS, **GEN_SETTINGS}
+# calibration logs (v8) for the H_other threshold of H_theta-gripper, a class only proposed configurations imply:
+# gripper force-limit faults at intensities the other_grip_* settings do not use, seeds 3-5 (the training seeds).
+# Never scored and never used to fit anything else.
+CALIB_SETTINGS = {
+    f"calib_grip_x{x}": ("none", 1.0, "implicit", 1499, "H_theta-gripper", {"gripper_effort_scale": x}) for x in (0.6, 0.35, 0.15)
+}
+ALL_SETTINGS = {**REAL_SETTINGS, **TRAIN_SETTINGS, **OTHER_SETTINGS, **GEN_SETTINGS, **CALIB_SETTINGS}
 REF_SETTING = ("none", 1.0, "implicit", 1499, None)
 # engine -> LiftSim keyword arguments
 ENGINES = {
